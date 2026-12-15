@@ -3,112 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>網站登入</title>
+    <title>藝美詭計 — 會員入口</title>
     <style>
+        /* 淺色白牆藝廊變數 */
         :root {
-            --bg-page: #f3f4f6;
-            --text-main: #1f2937;
-            --text-sub: #6b7280;
-            --card-bg: #ffffff;
-            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            --card-border: transparent;
-            --title-color: #111827;
-            --label-color: #374151;
-            --input-bg: #ffffff;
-            --input-border: #d1d5db;
-            --input-text: #111827;
-            --btn-primary: #2563eb;
-            --btn-primary-hover: #1d4ed8;
-            --btn-sec-bg: #f9fafb;
-            --btn-sec-text: #374151;
-            --btn-sec-border: #d1d5db;
-            --btn-sec-hover: #f3f4f6;
-            --divider: #e5e7eb;
+            --bg-page: #f4f3ef;
+            --bg-radial: radial-gradient(circle at 50% 42%, #ffffff 0%, #eae7df 65%, #dcd7cc 100%);
+            --text-main: #1c1b18;
+            --text-sub: #6e6a61;
+            --accent: #9a7b4f;
+            --accent-hover: #7d623c;
+            --frame-bg: rgba(255, 255, 255, 0.88);
+            --frame-border: #c8beae;
+            --frame-inner-border: rgba(154, 123, 79, 0.35);
+            --frame-shadow: 0 24px 60px rgba(28, 27, 24, 0.14), 0 4px 16px rgba(28, 27, 24, 0.06);
+            --input-bg: rgba(250, 249, 246, 0.9);
+            --input-border: #d5cec2;
+            --input-text: #1c1b18;
+            --btn-primary-bg: #1c1b18;
+            --btn-primary-text: #f4f3ef;
+            --btn-primary-hover: #38352f;
+            --btn-sec-bg: transparent;
+            --btn-sec-text: #4a4740;
+            --btn-sec-border: #bfb7a8;
+            --btn-sec-hover: rgba(154, 123, 79, 0.1);
+            --divider: rgba(154, 123, 79, 0.25);
         }
 
+        /* 深色典藏夜間美術館變數 */
         [data-theme="dark"] {
-            --bg-page: #090d16;
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
-            --card-bg: #111827;
-            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-            --card-border: #1e293b;
-            --title-color: #f8fafc;
-            --label-color: #cbd5e1;
-            --input-bg: #1e293b;
-            --input-border: #334155;
-            --input-text: #f8fafc;
-            --btn-primary: #0284c7;
-            --btn-primary-hover: #0369a1;
-            --btn-sec-bg: #1e293b;
-            --btn-sec-text: #e2e8f0;
-            --btn-sec-border: #334155;
-            --btn-sec-hover: #334155;
-            --divider: #1e293b;
+            --bg-page: #090a0f;
+            --bg-radial: radial-gradient(circle at 50% 42%, #181c26 0%, #0d0f17 65%, #06070b 100%);
+            --text-main: #f3efe6;
+            --text-sub: #9c9689;
+            --accent: #d4af37;
+            --accent-hover: #ebd073;
+            --frame-bg: rgba(15, 18, 26, 0.88);
+            --frame-border: rgba(212, 175, 55, 0.42);
+            --frame-inner-border: rgba(212, 175, 55, 0.22);
+            --frame-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 40px rgba(212, 175, 55, 0.08);
+            --input-bg: rgba(24, 28, 40, 0.9);
+            --input-border: rgba(212, 175, 55, 0.28);
+            --input-text: #f3efe6;
+            --btn-primary-bg: #d4af37;
+            --btn-primary-text: #090a0f;
+            --btn-primary-hover: #e5c352;
+            --btn-sec-bg: rgba(255, 255, 255, 0.03);
+            --btn-sec-text: #d8d2c5;
+            --btn-sec-border: rgba(212, 175, 55, 0.32);
+            --btn-sec-hover: rgba(212, 175, 55, 0.12);
+            --divider: rgba(212, 175, 55, 0.2);
         }
 
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        * {
+            box-sizing: border-box;
+            font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
         body {
             margin: 0;
-            background: var(--bg-page);
+            background-color: var(--bg-page);
+            background-image: var(--bg-radial);
             color: var(--text-main);
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             min-height: 100vh;
             padding: 2rem 1rem;
-            transition: background 0.3s, color 0.3s;
+            transition: background 0.4s ease, color 0.4s ease;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 背景旋轉鏡子碎片圓圈畫布 */
+        #mirror-ring-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 畫廊頂部射燈光暈 */
+        .gallery-spotlight {
+            position: fixed;
+            top: -15vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 60vh;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
         }
 
         /* 右上角主題切換按鈕 */
         .theme-toggle {
             position: fixed;
-            top: 1.2rem;
-            right: 1.5rem;
-            background: var(--card-bg);
+            top: 1.4rem;
+            right: 1.6rem;
+            background: var(--frame-bg);
             color: var(--text-main);
-            border: 1px solid var(--input-border);
-            padding: 0.45rem 0.9rem;
-            border-radius: 999px;
+            border: 1px solid var(--frame-border);
+            padding: 0.5rem 1.05rem;
+            border-radius: 2px;
             font-size: 0.85rem;
-            font-weight: 600;
+            letter-spacing: 0.08em;
             cursor: pointer;
-            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
             width: auto;
-            transition: all 0.2s;
+            transition: all 0.25s;
             z-index: 50;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
-        .theme-toggle:hover { border-color: var(--btn-primary); }
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
 
-        header { text-align: center; margin-top: 1.5rem; margin-bottom: 2.5rem; }
-        header h1 { margin: 0; color: var(--text-main); font-size: 2rem; }
-        header p { margin: 0.5rem 0 0; color: var(--text-sub); }
-        .card {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 1px solid var(--card-border);
-            box-shadow: var(--card-shadow);
-            width: 100%;
-            max-width: 380px;
-            transition: background 0.3s, border-color 0.3s;
+        /* 上方畫廊標題 */
+        header {
+            text-align: center;
+            margin-bottom: 2.2rem;
+            position: relative;
+            z-index: 10;
         }
-        .card h2 { margin-top: 0; color: var(--title-color); font-size: 1.4rem; text-align: center; }
-        .form-group { margin-bottom: 1.2rem; }
-        label { display: block; margin-bottom: 0.4rem; color: var(--label-color); font-size: 0.9rem; font-weight: 500; }
+        .gallery-kicker {
+            font-size: 0.78rem;
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        header h1 {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+        }
+        header p {
+            margin: 0.65rem 0 0;
+            color: var(--text-sub);
+            font-size: 0.92rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* 藝術畫框主體卡片 */
+        .gallery-frame {
+            position: relative;
+            z-index: 10;
+            background: var(--frame-bg);
+            padding: 2.4rem 2.2rem;
+            border: 1px solid var(--frame-border);
+            box-shadow: var(--frame-shadow);
+            backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 400px;
+            transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+        }
+
+        .gallery-frame::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid var(--frame-inner-border);
+            pointer-events: none;
+        }
+
+        .gallery-frame h2 {
+            margin-top: 0;
+            margin-bottom: 1.6rem;
+            color: var(--text-main);
+            font-size: 1.35rem;
+            font-weight: 500;
+            text-align: center;
+            letter-spacing: 0.2em;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.45rem;
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
         input {
             width: 100%;
-            padding: 0.75rem;
+            padding: 0.78rem 0.9rem;
             background: var(--input-bg);
             color: var(--input-text);
             border: 1px solid var(--input-border);
-            border-radius: 8px;
-            font-size: 1rem;
+            border-radius: 2px;
+            font-size: 0.98rem;
             outline: none;
-            transition: border-color 0.2s, background 0.3s;
+            transition: border-color 0.25s, background 0.3s;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
-        input:focus { border-color: var(--btn-primary); }
+        input:focus {
+            border-color: var(--accent);
+        }
 
         /* 密碼輸入框與顯示/隱藏按鈕容器 */
         .password-wrapper {
@@ -130,49 +233,63 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 6px;
+            border-radius: 4px;
             transition: color 0.2s, background 0.2s;
         }
         .toggle-pwd-btn:hover {
-            color: var(--text-main);
-            background: rgba(148, 163, 184, 0.15);
+            color: var(--accent);
+            background: rgba(212, 175, 55, 0.12);
         }
 
         /* 登入按鈕佔位區 */
         .login-btn-slot {
             height: 46px;
             position: relative;
+            margin-top: 0.5rem;
         }
 
         button.submit-btn, button.sec-btn, button.guest-btn {
             width: 100%;
-            padding: 0.75rem;
+            padding: 0.78rem;
             border: none;
-            border-radius: 8px;
-            font-size: 1rem;
+            border-radius: 2px;
+            font-size: 0.98rem;
             font-weight: 600;
+            letter-spacing: 0.18em;
             cursor: pointer;
-            transition: background 0.2s, box-shadow 0.2s;
+            transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
-        .btn-primary { background: var(--btn-primary); color: #fff; }
-        .btn-primary:hover { background: var(--btn-primary-hover); }
+        .btn-primary {
+            background: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+        }
+        .btn-primary:hover {
+            background: var(--btn-primary-hover);
+        }
 
         /* 瞬移逃跑狀態的登入按鈕 */
         .btn-escaping {
             position: fixed !important;
-            width: 316px !important;
+            width: 326px !important;
             z-index: 9999;
-            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
             transition: top 0.12s ease-out, left 0.12s ease-out !important;
         }
 
-        .divider { margin: 1.5rem 0; border-top: 1px solid var(--divider); }
+        .divider {
+            margin: 1.5rem 0;
+            border-top: 1px solid var(--divider);
+        }
         .btn-secondary {
             background: var(--btn-sec-bg);
             color: var(--btn-sec-text);
             border: 1px solid var(--btn-sec-border) !important;
         }
-        .btn-secondary:hover { background: var(--btn-sec-hover); }
+        .btn-secondary:hover {
+            background: var(--btn-sec-hover);
+            border-color: var(--accent) !important;
+        }
 
         /* 訪客登入按鈕樣式 */
         .guest-btn {
@@ -180,18 +297,72 @@
             background: transparent;
             color: var(--text-sub);
             border: 1px dashed var(--btn-sec-border) !important;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
+            letter-spacing: 0.1em;
         }
         .guest-btn:hover {
-            color: var(--text-main);
-            border-color: var(--btn-primary) !important;
-            background: var(--btn-sec-bg);
+            color: var(--accent);
+            border-color: var(--accent) !important;
+            background: var(--btn-sec-hover);
         }
 
-        .message { margin-top: 1rem; text-align: center; font-size: 0.9rem; min-height: 1.2rem; }
-        .error { color: #ef4444; }
-        .success { color: #22c55e; }
+        .message {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.88rem;
+            min-height: 1.2rem;
+            letter-spacing: 0.06em;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .error { color: #e11d48; }
+        .success { color: #16a34a; }
         .hidden { display: none; }
+
+        /* 畫面正中央訪客提示框（跳出 2 秒後平滑淡出） */
+        .center-toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            background: var(--frame-bg);
+            color: var(--text-main);
+            border: 1px solid var(--accent);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 25px rgba(212, 175, 55, 0.25);
+            backdrop-filter: blur(14px);
+            padding: 1.4rem 2.4rem;
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-align: center;
+            z-index: 10000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+        .center-toast::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid var(--frame-inner-border);
+            pointer-events: none;
+        }
+        .center-toast.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* 畫廊作品銘牌（底部小標籤） */
+        .exhibition-plaque {
+            margin-top: 1.6rem;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            letter-spacing: 0.22em;
+            opacity: 0.8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
     </style>
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
@@ -200,17 +371,25 @@
 </head>
 <body>
 
-    <button type="button" class="theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️ 淺色模式</button>
+    <!-- 旋轉鏡子碎片圓圈背景 -->
+    <canvas id="mirror-ring-canvas"></canvas>
+    <div class="gallery-spotlight"></div>
 
-    <!-- 上方標題預留區 -->
+    <!-- 畫面正中央訪客提示框 -->
+    <div class="center-toast" id="center-toast"></div>
+
+    <button type="button" class="theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️ 白晝畫廊</button>
+
+    <!-- 上方畫廊標題 -->
     <header>
-        <h1>[ 網站標題預留區 ]</h1>
-        <p>歡迎使用本系統，請先登入或建立新帳號</p>
+        <div class="gallery-kicker">EXHIBITION ENTRANCE</div>
+        <h1>藝美詭計</h1>
+        <p>典藏藝廊 — 請憑會員通行證入場</p>
     </header>
 
-    <!-- 登入區塊 -->
-    <div class="card" id="login-box">
-        <h2>會員登入</h2>
+    <!-- 登入畫框 -->
+    <div class="gallery-frame" id="login-box">
+        <h2>賓客簽到</h2>
         <form id="login-form" onsubmit="return false;">
             <div class="form-group">
                 <label for="login-username">帳號</label>
@@ -229,7 +408,6 @@
                 </div>
             </div>
             <div class="login-btn-slot">
-                <!-- 改為 type="button"，杜絕 Enter 鍵自動送出 -->
                 <button type="button" class="submit-btn btn-primary" id="login-submit-btn">登入</button>
             </div>
         </form>
@@ -237,12 +415,12 @@
 
         <div class="divider"></div>
         <button type="button" class="sec-btn btn-secondary" onclick="toggleMode('register')">建立帳號</button>
-        <button type="button" class="guest-btn" onclick="guestLogin()">訪客登入（免註冊直接體驗）</button>
+        <button type="button" class="guest-btn" onclick="guestLogin()">訪客登入</button>
     </div>
 
-    <!-- 建立帳號區塊 -->
-    <div class="card hidden" id="register-box">
-        <h2>建立新帳號</h2>
+    <!-- 建立帳號畫框 -->
+    <div class="gallery-frame hidden" id="register-box">
+        <h2>登記新賓客</h2>
         <form id="register-form">
             <div class="form-group">
                 <label for="reg-username">設定帳號</label>
@@ -268,10 +446,135 @@
         <button type="button" class="sec-btn btn-secondary" onclick="toggleMode('login')">返回登入</button>
     </div>
 
+    <div class="exhibition-plaque">INSTALLATION NO. 01 — MIRROR FRAGMENTS IN ORBIT</div>
+
     <script>
+        /* =========================================================
+           1. 背景鏡子碎片圓圈緩慢旋轉動畫 (Canvas)
+        ========================================================= */
+        const canvas = document.getElementById('mirror-ring-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, centerX, centerY;
+        let mouseX = 0, mouseY = 0;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            centerX = width / 2;
+            centerY = height / 2;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX - centerX) / centerX;
+            mouseY = (e.clientY - centerY) / centerY;
+        }, { passive: true });
+
+        const rings = [
+            { radiusRatio: 0.26, count: 26, sizeMin: 14, sizeMax: 28, speed: 0.0012, radialSpread: 22 },
+            { radiusRatio: 0.37, count: 38, sizeMin: 18, sizeMax: 36, speed: -0.00085, radialSpread: 30 },
+            { radiusRatio: 0.48, count: 48, sizeMin: 16, sizeMax: 34, speed: 0.00055, radialSpread: 38 }
+        ];
+
+        const shards = [];
+
+        rings.forEach((ring, ringIdx) => {
+            for (let i = 0; i < ring.count; i++) {
+                const baseAngle = (Math.PI * 2 / ring.count) * i + (Math.random() - 0.5) * 0.08;
+                const radiusOffset = (Math.random() - 0.5) * ring.radialSpread * 2;
+                const size = ring.sizeMin + Math.random() * (ring.sizeMax - ring.sizeMin);
+                const sides = Math.floor(Math.random() * 3) + 3;
+
+                const vertices = [];
+                for (let v = 0; v < sides; v++) {
+                    const vAngle = (Math.PI * 2 / sides) * v + (Math.random() - 0.5) * 0.45;
+                    const vDist = size * (0.55 + Math.random() * 0.45);
+                    vertices.push({
+                        x: Math.cos(vAngle) * vDist,
+                        y: Math.sin(vAngle) * vDist
+                    });
+                }
+
+                shards.push({
+                    ringIdx,
+                    angle: baseAngle,
+                    radiusRatio: ring.radiusRatio,
+                    radiusOffset,
+                    speed: ring.speed * (0.85 + Math.random() * 0.3),
+                    selfRot: Math.random() * Math.PI * 2,
+                    selfRotSpeed: (Math.random() - 0.5) * 0.003,
+                    shimmerPhase: Math.random() * Math.PI * 2,
+                    shimmerSpeed: 0.015 + Math.random() * 0.02,
+                    vertices
+                });
+            }
+        });
+
+        function renderMirrorRings() {
+            ctx.clearRect(0, 0, width, height);
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const baseDimension = Math.min(width, height);
+
+            shards.forEach((s) => {
+                s.angle += s.speed;
+                s.selfRot += s.selfRotSpeed;
+                s.shimmerPhase += s.shimmerSpeed;
+
+                const orbitRadius = baseDimension * s.radiusRatio + s.radiusOffset;
+                const parallaxFactor = (s.ringIdx + 1) * 8;
+                const px = centerX + Math.cos(s.angle) * orbitRadius + mouseX * parallaxFactor;
+                const py = centerY + Math.sin(s.angle) * orbitRadius + mouseY * parallaxFactor;
+
+                const reflect = 0.5 + 0.5 * Math.sin(s.shimmerPhase + mouseX * 2 + mouseY * 2);
+
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.rotate(s.selfRot + s.angle);
+
+                ctx.beginPath();
+                s.vertices.forEach((pt, idx) => {
+                    if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                    else ctx.lineTo(pt.x, pt.y);
+                });
+                ctx.closePath();
+
+                const grad = ctx.createLinearGradient(-20, -20, 20, 20);
+                if (isDark) {
+                    const alphaLow = 0.06 + reflect * 0.08;
+                    const alphaHigh = 0.18 + reflect * 0.26;
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${alphaHigh})`);
+                    grad.addColorStop(0.5, `rgba(212, 175, 55, ${alphaLow})`);
+                    grad.addColorStop(1, `rgba(148, 163, 184, ${alphaLow * 0.8})`);
+                    ctx.strokeStyle = `rgba(255, 248, 225, ${0.18 + reflect * 0.35})`;
+                } else {
+                    const alphaLow = 0.18 + reflect * 0.15;
+                    const alphaHigh = 0.55 + reflect * 0.35;
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${alphaHigh})`);
+                    grad.addColorStop(0.5, `rgba(205, 213, 224, ${alphaLow})`);
+                    grad.addColorStop(1, `rgba(154, 123, 79, ${alphaLow * 0.65})`);
+                    ctx.strokeStyle = `rgba(154, 123, 79, ${0.22 + reflect * 0.32})`;
+                }
+
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.restore();
+            });
+
+            requestAnimationFrame(renderMirrorRings);
+        }
+
+        renderMirrorRings();
+
+        /* =========================================================
+           2. 主題切換與表單互動邏輯
+        ========================================================= */
         function updateThemeBtn() {
             const current = document.documentElement.getAttribute('data-theme');
-            document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 淺色模式' : '🌙 夜間模式';
+            document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 白晝畫廊' : '🌙 夜間美術館';
         }
         function toggleTheme() {
             const current = document.documentElement.getAttribute('data-theme');
@@ -312,9 +615,8 @@
         const loginBtn = document.getElementById('login-submit-btn');
         const loginMsgEl = document.getElementById('login-msg');
         let clickEscapeCount = 0;
-        const MAX_CLICK_ESCAPES = 10;
+        const MAX_CLICK_ESCAPES = 6;
 
-        // 阻擋焦點停在登入按鈕上時按 Enter 或空白鍵觸發
         loginBtn.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -323,7 +625,7 @@
 
         function jumpLoginButton() {
             const padding = 24;
-            const btnWidth = Math.min(316, window.innerWidth - padding * 2);
+            const btnWidth = Math.min(326, window.innerWidth - padding * 2);
             const btnHeight = 48;
             const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
             const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
@@ -363,19 +665,42 @@
             }
         }
 
-        // 訪客登入三次對話整人邏輯
+        // 中央提示框顯示 2 秒後淡出
+        const centerToast = document.getElementById('center-toast');
+        let toastTimer = null;
+
+        function showCenterToast(text, onComplete) {
+            clearTimeout(toastTimer);
+            centerToast.textContent = text;
+            centerToast.classList.add('show');
+
+            toastTimer = setTimeout(() => {
+                centerToast.classList.remove('show');
+                if (onComplete) {
+                    setTimeout(onComplete, 450); // 等待淡出動畫完成後執行
+                }
+            }, 2000);
+        }
+
+        // 訪客登入三次對話整人邏輯（中央浮出 2 秒後淡出）
         let guestClickCount = 0;
+        let isGuestRedirecting = false;
+
         function guestLogin() {
+            if (isGuestRedirecting) return;
             guestClickCount++;
+
             if (guestClickCount === 1) {
-                alert('我們是會員制餐廳喔');
+                showCenterToast('我們是會員制畫廊喔');
             } else if (guestClickCount === 2) {
-                alert('你不是會員喔');
+                showCenterToast('你還不是貴賓喔');
             } else {
-                alert('好吧這次就破例給你進');
-                localStorage.setItem('loggedInUser', '訪客');
-                localStorage.setItem('isGuest', 'true');
-                window.location.href = '/dashboard.html';
+                isGuestRedirecting = true;
+                showCenterToast('好吧這次就破例讓你參加', () => {
+                    localStorage.setItem('loggedInUser', '訪客');
+                    localStorage.setItem('isGuest', 'true');
+                    window.location.href = '/dashboard.html';
+                });
             }
         }
 
@@ -409,7 +734,7 @@
             }
         });
 
-        // 僅監聽滑鼠真實點擊登入按鈕（e.detail === 0 代表鍵盤觸發，直接忽略）
+        // 僅監聽滑鼠真實點擊登入按鈕
         loginBtn.addEventListener('click', async (e) => {
             if (e.detail === 0) return;
 
