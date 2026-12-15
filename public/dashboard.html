@@ -3,85 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>探索走廊</title>
+    <title>藝美詭計 — 典藏長廊</title>
     <style>
-        /* 淺色日間藝廊變數 */
+        /* 淺色白晝畫廊變數 */
         :root {
-            --bg-body: #e2e8f0;
-            --viewport-bg: radial-gradient(circle at center, #ffffff 0%, #cbd5e1 85%);
-            --text-main: #0f172a;
-            --text-sub: #475569;
-            --accent: #0284c7;
-            --accent-hover: #0369a1;
-            --arch-border: rgba(2, 132, 199, 0.28);
-            --grid-line: rgba(2, 132, 199, 0.16);
+            --bg-body: #eae7df;
+            --viewport-bg: radial-gradient(circle at center, #ffffff 0%, #e5e0d5 75%, #d6cfc2 100%);
+            --text-main: #1c1b18;
+            --text-sub: #6e6a61;
+            --accent: #9a7b4f;
+            --accent-hover: #7d623c;
+            --arch-border: rgba(154, 123, 79, 0.32);
+            --grid-line: rgba(154, 123, 79, 0.16);
             --panel-bg: rgba(255, 255, 255, 0.92);
             --panel-hover-bg: rgba(255, 255, 255, 0.98);
-            --panel-border: rgba(2, 132, 199, 0.45);
-            --panel-text: #334155;
-            --nav-grad: linear-gradient(to bottom, rgba(248, 250, 252, 0.9), transparent);
-            --btn-bg: rgba(15, 23, 42, 0.06);
-            --btn-border: rgba(15, 23, 42, 0.2);
-            --modal-bg: #ffffff;
+            --panel-border: #c8beae;
+            --panel-inner-border: rgba(154, 123, 79, 0.35);
+            --panel-text: #38352f;
+            --nav-grad: linear-gradient(to bottom, rgba(244, 243, 239, 0.92), transparent);
+            --btn-bg: rgba(255, 255, 255, 0.85);
+            --btn-border: #c8beae;
+            --modal-bg: #f4f3ef;
+            --speed-color: rgba(154, 123, 79, 0.22);
         }
 
-        /* 深色夜間走廊變數 */
+        /* 深色夜間美術館變數 */
         [data-theme="dark"] {
-            --bg-body: #0b0f19;
-            --viewport-bg: radial-gradient(circle at center, #1e293b 0%, #090d16 75%);
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #7dd3fc;
-            --arch-border: rgba(56, 189, 248, 0.22);
-            --grid-line: rgba(56, 189, 248, 0.15);
-            --panel-bg: rgba(15, 23, 42, 0.9);
-            --panel-hover-bg: rgba(30, 41, 59, 0.96);
-            --panel-border: rgba(56, 189, 248, 0.45);
-            --panel-text: #cbd5e1;
-            --nav-grad: linear-gradient(to bottom, rgba(11, 15, 25, 0.9), transparent);
-            --btn-bg: rgba(255, 255, 255, 0.1);
-            --btn-border: rgba(255, 255, 255, 0.2);
-            --modal-bg: #1e293b;
+            --bg-body: #090a0f;
+            --viewport-bg: radial-gradient(circle at center, #181c26 0%, #0d0f17 70%, #06070b 100%);
+            --text-main: #f3efe6;
+            --text-sub: #9c9689;
+            --accent: #d4af37;
+            --accent-hover: #ebd073;
+            --arch-border: rgba(212, 175, 55, 0.24);
+            --grid-line: rgba(212, 175, 55, 0.14);
+            --panel-bg: rgba(15, 18, 26, 0.9);
+            --panel-hover-bg: rgba(24, 28, 40, 0.96);
+            --panel-border: rgba(212, 175, 55, 0.45);
+            --panel-inner-border: rgba(212, 175, 55, 0.22);
+            --panel-text: #d8d2c5;
+            --nav-grad: linear-gradient(to bottom, rgba(9, 10, 15, 0.92), transparent);
+            --btn-bg: rgba(15, 18, 26, 0.85);
+            --btn-border: rgba(212, 175, 55, 0.38);
+            --modal-bg: #11141d;
+            --speed-color: rgba(212, 175, 55, 0.24);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
         body {
             background-color: var(--bg-body);
             color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             overflow-x: hidden;
-            transition: background-color 0.3s, color 0.3s;
+            transition: background-color 0.4s, color 0.4s;
         }
 
-        /* 頂部固定導覽列 */
+        /* 頂部固定美術館導覽列 */
         .navbar {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 1rem 2rem;
+            padding: 1.1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 100;
             background: var(--nav-grad);
         }
-        .user-info { font-size: 0.95rem; color: var(--text-sub); }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .brand-mark {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: var(--text-main);
+        }
+        .user-info {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            letter-spacing: 0.08em;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
         .user-info span { color: var(--accent); font-weight: 600; }
         .nav-right { display: flex; gap: 0.75rem; align-items: center; }
         .nav-btn {
             background: var(--btn-bg);
             color: var(--text-main);
             border: 1px solid var(--btn-border);
-            padding: 0.4rem 1rem;
-            border-radius: 6px;
+            padding: 0.45rem 1rem;
+            border-radius: 2px;
             cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.2s;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            backdrop-filter: blur(8px);
+            transition: all 0.25s;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
-        .nav-btn:hover { border-color: var(--accent); }
-        .btn-logout:hover { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; }
+        .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-logout:hover { background: rgba(225, 29, 72, 0.15); border-color: #e11d48; color: #e11d48; }
 
         /* 捲動高度容器 */
         .scroll-track {
@@ -104,7 +131,7 @@
             transition: perspective 0.25s ease-out;
         }
 
-        /* 衝刺時的放射狀速度線特效 */
+        /* 衝刺時的金色放射狀速度線特效 */
         .speed-lines {
             position: fixed;
             inset: 0;
@@ -113,7 +140,7 @@
             opacity: 0;
             background: repeating-conic-gradient(
                 from 0deg at 50% 50%,
-                rgba(56, 189, 248, 0.22) 0deg 1.5deg,
+                var(--speed-color) 0deg 1.5deg,
                 transparent 1.5deg 12deg
             );
             mask-image: radial-gradient(circle at center, transparent 28%, black 72%);
@@ -129,7 +156,7 @@
             will-change: transform;
         }
 
-        /* 走廊結構框線 */
+        /* 走廊金色結構框線 */
         .arch-frame {
             position: absolute;
             top: 50%;
@@ -138,7 +165,7 @@
             height: 76vh;
             margin-left: -36vw;
             margin-top: -38vh;
-            border: 2px solid var(--arch-border);
+            border: 1px solid var(--arch-border);
             pointer-events: none;
         }
 
@@ -159,40 +186,47 @@
             pointer-events: none;
         }
 
-        /* 走廊兩側展示面板（圖文並排布局） */
+        /* 走廊兩側典藏展框（方正藝術畫框 + 雙層內線） */
         .wall-panel {
             position: absolute;
             top: 50%;
             left: 50%;
             width: 560px;
             min-height: 320px;
-            padding: 1.8rem;
+            padding: 2rem;
             background: var(--panel-bg);
-            border: 2px solid var(--panel-border);
-            border-radius: 20px;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--panel-border);
+            border-radius: 2px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: 1.5rem;
+            gap: 1.6rem;
             cursor: pointer;
             user-select: none;
             transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
         }
+        .wall-panel::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid var(--panel-inner-border);
+            pointer-events: none;
+        }
         .wall-panel:hover {
-            border-color: var(--accent-hover);
+            border-color: var(--accent);
             background: var(--panel-hover-bg);
-            box-shadow: 0 0 45px rgba(56, 189, 248, 0.5);
+            box-shadow: 0 0 45px rgba(212, 175, 55, 0.32);
         }
 
         /* 展示框內的圖片樣式 */
         .panel-thumb {
-            width: 220px;
-            height: 220px;
+            width: 216px;
+            height: 216px;
             object-fit: cover;
-            border-radius: 14px;
-            border: 2px solid var(--panel-border);
+            border-radius: 2px;
+            border: 1px solid var(--panel-border);
             flex-shrink: 0;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
         }
@@ -206,20 +240,23 @@
         .panel-content h3 {
             color: var(--accent);
             margin-bottom: 0.75rem;
-            font-size: 1.7rem;
-            word-break: break-word;
+            font-size: 1.45rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
         }
         .panel-content p {
             color: var(--panel-text);
             font-size: 1.25rem;
-            line-height: 1.55;
-            font-weight: 600;
+            line-height: 1.6;
+            font-weight: 500;
+            letter-spacing: 0.06em;
         }
         .panel-content .click-tag {
-            margin-top: 1rem;
-            font-size: 0.9rem;
+            margin-top: 1.1rem;
+            font-size: 0.85rem;
             color: var(--accent);
-            font-weight: 600;
+            letter-spacing: 0.12em;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
         .panel-left {
@@ -260,8 +297,8 @@
             transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
             position: relative;
         }
-        .curtain-left { border-right: 4px solid #f59e0b; transform: translateX(0%); }
-        .curtain-right { border-left: 4px solid #f59e0b; transform: translateX(0%); }
+        .curtain-left { border-right: 3px solid #d4af37; transform: translateX(0%); }
+        .curtain-right { border-left: 3px solid #d4af37; transform: translateX(0%); }
         .theater-curtain-stage.open .curtain-left { transform: translateX(-100%); }
         .theater-curtain-stage.open .curtain-right { transform: translateX(100%); }
 
@@ -274,7 +311,7 @@
         }
         .theater-curtain-stage.open .curtain-back-glow { opacity: 1; }
 
-        /* 最後一個展示框 */
+        /* 最後一個典藏展示框 */
         .end-gate {
             position: absolute;
             top: 50%;
@@ -283,34 +320,54 @@
             height: 300px;
             margin-left: -230px;
             margin-top: -150px;
-            background: rgba(15, 23, 42, 0.92);
-            border: 2px solid #f59e0b;
-            border-radius: 20px;
+            background: rgba(15, 18, 26, 0.94);
+            border: 1px solid #d4af37;
+            border-radius: 2px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 2rem;
-            box-shadow: 0 0 55px rgba(245, 158, 11, 0.45);
+            padding: 2.2rem;
+            box-shadow: 0 0 55px rgba(212, 175, 55, 0.35);
             cursor: pointer;
             transition: transform 0.3s, box-shadow 0.3s, opacity 0.6s;
         }
-        .end-gate:hover {
-            box-shadow: 0 0 75px rgba(251, 191, 36, 0.85);
-            border-color: #fde047;
-        }
-        .end-gate h2 { color: #fef08a; margin-bottom: 0.75rem; font-size: 1.9rem; }
-        .end-gate p { color: #e2e8f0; font-size: 1.1rem; margin-bottom: 1.5rem; }
-        .end-gate .gate-btn {
-            background: linear-gradient(135deg, #f59e0b, #fbbf24);
-            color: #0f172a;
-            border: none;
-            padding: 0.8rem 2rem;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: 800;
+        .end-gate::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
             pointer-events: none;
+        }
+        .end-gate:hover {
+            box-shadow: 0 0 75px rgba(212, 175, 55, 0.75);
+            border-color: #ebd073;
+        }
+        .end-gate h2 {
+            color: #f3efe6;
+            margin-bottom: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+        }
+        .end-gate p {
+            color: #9c9689;
+            font-size: 1rem;
+            margin-bottom: 1.6rem;
+            letter-spacing: 0.08em;
+        }
+        .end-gate .gate-btn {
+            background: #d4af37;
+            color: #090a0f;
+            border: none;
+            border-radius: 2px;
+            padding: 0.8rem 2.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            pointer-events: none;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
         /* 全螢幕白光閃耀遮罩 */
@@ -325,12 +382,12 @@
         }
         .white-flash-overlay.active { opacity: 1; pointer-events: auto; }
 
-        /* 展板互動彈窗（含大圖展示） */
+        /* 展板互動彈窗 */
         .panel-modal {
             position: fixed;
             inset: 0;
-            background: rgba(9, 13, 22, 0.78);
-            backdrop-filter: blur(6px);
+            background: rgba(9, 10, 15, 0.82);
+            backdrop-filter: blur(8px);
             z-index: 500;
             display: none;
             justify-content: center;
@@ -339,58 +396,88 @@
         }
         .panel-modal.open { display: flex; }
         .modal-card {
+            position: relative;
             background: var(--modal-bg);
             color: var(--text-main);
-            border: 2px solid var(--accent);
-            border-radius: 16px;
+            border: 1px solid var(--accent);
+            border-radius: 2px;
             max-width: 480px;
             width: 100%;
-            padding: 2rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            padding: 2.4rem 2rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
             text-align: center;
+        }
+        .modal-card::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid var(--panel-inner-border);
+            pointer-events: none;
         }
         .modal-img {
             width: 240px;
             height: 240px;
             object-fit: cover;
-            border-radius: 14px;
-            border: 2px solid var(--accent);
+            border-radius: 2px;
+            border: 1px solid var(--accent);
             margin-bottom: 1.2rem;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
         }
-        .modal-card h3 { color: var(--accent); font-size: 1.6rem; margin-bottom: 0.75rem; }
-        .modal-card p { color: var(--panel-text); font-size: 1.15rem; line-height: 1.65; margin-bottom: 1.5rem; font-weight: 600; }
+        .modal-card h3 {
+            color: var(--accent);
+            font-size: 1.45rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            margin-bottom: 0.75rem;
+        }
+        .modal-card p {
+            color: var(--panel-text);
+            font-size: 1.15rem;
+            line-height: 1.65;
+            margin-bottom: 1.6rem;
+            letter-spacing: 0.06em;
+        }
         .modal-close {
             background: var(--accent);
-            color: #ffffff;
+            color: #090a0f;
             border: none;
-            padding: 0.65rem 1.8rem;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1rem;
+            border-radius: 2px;
+            padding: 0.65rem 2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.16em;
             cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
-        /* 網頁正中央進場滑動提示（開啟時顯示，3秒後淡出） */
+        /* 網頁正中央進場滑動提示（3秒後淡出） */
         .center-scroll-hint {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             background: var(--panel-bg);
-            border: 2px solid var(--accent);
+            border: 1px solid var(--accent);
             color: var(--text-main);
-            padding: 1.2rem 2.2rem;
-            border-radius: 16px;
-            font-size: 1.15rem;
-            font-weight: 700;
+            padding: 1.3rem 2.4rem;
+            border-radius: 2px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
             text-align: center;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(8px);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(12px);
             pointer-events: none;
             z-index: 200;
             opacity: 1;
             transition: opacity 0.8s ease-out;
+        }
+        .center-scroll-hint::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid var(--panel-inner-border);
+            pointer-events: none;
         }
         .center-scroll-hint.fade-out {
             opacity: 0;
@@ -407,9 +494,8 @@
         }
         .progress-bar {
             width: 180px;
-            height: 4px;
+            height: 3px;
             background: var(--btn-border);
-            border-radius: 2px;
             overflow: hidden;
         }
         .progress-fill {
@@ -427,16 +513,18 @@
 <body>
 
     <nav class="navbar">
-        <div class="user-info">已登入帳號：<span id="display-user">訪客</span></div>
+        <div class="nav-left">
+            <span class="brand-mark">藝美詭計</span>
+            <div class="user-info">貴賓：<span id="display-user">訪客</span></div>
+        </div>
         <div class="nav-right">
-            <button class="nav-btn" id="theme-btn" onclick="toggleTheme()">☀️ 淺色模式</button>
-            <button class="nav-btn btn-logout" onclick="logout()">登出</button>
+            <button class="nav-btn" id="theme-btn" onclick="toggleTheme()">☀️ 白晝畫廊</button>
+            <button class="nav-btn btn-logout" onclick="logout()">離館登出</button>
         </div>
     </nav>
 
     <div class="speed-lines" id="speed-lines"></div>
 
-    <!-- 開啟時顯示在網頁正中央的滑動提示（3秒後淡出） -->
     <div class="center-scroll-hint" id="center-scroll-hint">
         ↓ 向下滾動或拖曳右側滑條前進 ↓
     </div>
@@ -459,36 +547,36 @@
                 <!-- 第一個展示框 -->
                 <div class="wall-panel panel-left"
                      style="transform: translateZ(-700px) rotateY(45deg);"
-                     onclick="openPanelDetail('01', 'MANBO!!!', '/images/pic1.jpg')">
+                     onclick="openPanelDetail('EXHIBIT 01', 'MANBO!!!', '/images/pic1.jpg')">
                     <img src="/images/pic1.jpg" alt="展示圖1" class="panel-thumb">
                     <div class="panel-content">
-                        <h3>01</h3>
+                        <h3>EXHIBIT 01</h3>
                         <p>MANBO!!!</p>
-                        <span class="click-tag">點擊放大查看 →</span>
+                        <span class="click-tag">點擊鑑賞作品 →</span>
                     </div>
                 </div>
 
                 <!-- 第二個展示框 -->
                 <div class="wall-panel panel-right"
                      style="transform: translateZ(-1500px) rotateY(-45deg);"
-                     onclick="openPanelDetail('02', 'Never gonna give you up~~~', '/images/pic2.jpg')">
+                     onclick="openPanelDetail('EXHIBIT 02', 'Never gonna give you up~~~', '/images/pic2.jpg')">
                     <img src="/images/pic2.jpg" alt="展示圖2" class="panel-thumb">
                     <div class="panel-content">
-                        <h3>02</h3>
+                        <h3>EXHIBIT 02</h3>
                         <p>Never gonna give you up~~~</p>
-                        <span class="click-tag">點擊放大查看 →</span>
+                        <span class="click-tag">點擊鑑賞作品 →</span>
                     </div>
                 </div>
 
                 <!-- 第三個（倒數第二個）展示框 -->
                 <div class="wall-panel panel-left"
                      style="transform: translateZ(-2300px) rotateY(45deg);"
-                     onclick="openPanelDetail('03', '用完腦子之後發現還是AI好用', '/images/pic3.jpg')">
+                     onclick="openPanelDetail('EXHIBIT 03', '用完腦子之後發現還是AI好用', '/images/pic3.jpg')">
                     <img src="/images/pic3.jpg" alt="展示圖3" class="panel-thumb">
                     <div class="panel-content">
-                        <h3>03</h3>
+                        <h3>EXHIBIT 03</h3>
                         <p>用完腦子之後發現還是AI好用</p>
-                        <span class="click-tag">點擊放大查看 →</span>
+                        <span class="click-tag">點擊鑑賞作品 →</span>
                     </div>
                 </div>
 
@@ -502,8 +590,8 @@
                 <!-- 最後一個展示框 -->
                 <div class="end-gate" id="end-gate" style="transform: translateZ(-4200px);" onclick="triggerTheaterOpening()">
                     <h2>抵達劇場舞台</h2>
-                    <p>點擊此展示框，拉開後方劇場幕布並進入主空間</p>
-                    <span class="gate-btn">點擊開啟幕布</span>
+                    <p>點擊此展框，拉開後方劇場幕布並進入主空間</p>
+                    <span class="gate-btn">開啟幕布</span>
                 </div>
             </div>
         </div>
@@ -528,7 +616,7 @@
     <script>
         function updateThemeBtn() {
             const current = document.documentElement.getAttribute('data-theme');
-            document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 淺色模式' : '🌙 夜間模式';
+            document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 白晝畫廊' : '🌙 夜間美術館';
         }
         function toggleTheme() {
             const current = document.documentElement.getAttribute('data-theme');
@@ -551,7 +639,6 @@
             window.location.href = '/index.html';
         }
 
-        // 開啟網頁 3 秒後讓正中央滑動提示淡出
         window.addEventListener('DOMContentLoaded', () => {
             const centerHint = document.getElementById('center-scroll-hint');
             setTimeout(() => {
@@ -616,7 +703,6 @@
                 const dynamicPerspective = Math.max(520, 900 - deltaZ * 4.5);
                 viewport.style.perspective = `${dynamicPerspective}px`;
                 speedLines.style.opacity = Math.min(0.85, deltaZ / 45);
-                progressFill.style.background = '#f59e0b';
 
                 clearTimeout(sprintTimer);
                 sprintTimer = setTimeout(() => {
@@ -626,7 +712,6 @@
             } else if (!inSprintZone) {
                 viewport.style.perspective = '900px';
                 speedLines.style.opacity = '0';
-                progressFill.style.background = 'var(--accent)';
             }
 
             progressFill.style.width = `${progress * 100}%`;

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>藝美詭計 — 會員入口</title>
     <style>
-        /* 淺色白牆藝廊變數 */
+        /* 淺色白晝畫廊變數 */
         :root {
             --bg-page: #f4f3ef;
             --bg-radial: radial-gradient(circle at 50% 42%, #ffffff 0%, #eae7df 65%, #dcd7cc 100%);
@@ -30,7 +30,7 @@
             --divider: rgba(154, 123, 79, 0.25);
         }
 
-        /* 深色典藏夜間美術館變數 */
+        /* 深色夜間美術館變數 */
         [data-theme="dark"] {
             --bg-page: #090a0f;
             --bg-radial: radial-gradient(circle at 50% 42%, #181c26 0%, #0d0f17 65%, #06070b 100%);
@@ -76,7 +76,6 @@
             position: relative;
         }
 
-        /* 背景旋轉鏡子碎片圓圈畫布 */
         #mirror-ring-canvas {
             position: fixed;
             inset: 0;
@@ -86,7 +85,6 @@
             z-index: 0;
         }
 
-        /* 畫廊頂部射燈光暈 */
         .gallery-spotlight {
             position: fixed;
             top: -15vh;
@@ -99,7 +97,6 @@
             z-index: 1;
         }
 
-        /* 右上角主題切換按鈕 */
         .theme-toggle {
             position: fixed;
             top: 1.4rem;
@@ -124,7 +121,6 @@
             color: var(--accent);
         }
 
-        /* 上方畫廊標題 */
         header {
             text-align: center;
             margin-bottom: 2.2rem;
@@ -153,7 +149,6 @@
             letter-spacing: 0.1em;
         }
 
-        /* 藝術畫框主體卡片 */
         .gallery-frame {
             position: relative;
             z-index: 10;
@@ -166,7 +161,6 @@
             max-width: 400px;
             transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
         }
-
         .gallery-frame::before {
             content: "";
             position: absolute;
@@ -213,7 +207,6 @@
             border-color: var(--accent);
         }
 
-        /* 密碼輸入框與顯示/隱藏按鈕容器 */
         .password-wrapper {
             position: relative;
             display: flex;
@@ -241,7 +234,6 @@
             background: rgba(212, 175, 55, 0.12);
         }
 
-        /* 登入按鈕佔位區 */
         .login-btn-slot {
             height: 46px;
             position: relative;
@@ -268,7 +260,6 @@
             background: var(--btn-primary-hover);
         }
 
-        /* 瞬移逃跑狀態的登入按鈕 */
         .btn-escaping {
             position: fixed !important;
             width: 326px !important;
@@ -291,7 +282,6 @@
             border-color: var(--accent) !important;
         }
 
-        /* 訪客登入按鈕樣式 */
         .guest-btn {
             margin-top: 0.75rem;
             background: transparent;
@@ -318,7 +308,6 @@
         .success { color: #16a34a; }
         .hidden { display: none; }
 
-        /* 畫面正中央訪客提示框（跳出 2 秒後平滑淡出） */
         .center-toast {
             position: fixed;
             top: 50%;
@@ -351,7 +340,6 @@
             transform: translate(-50%, -50%) scale(1);
         }
 
-        /* 畫廊作品銘牌（底部小標籤） */
         .exhibition-plaque {
             margin-top: 1.6rem;
             position: relative;
@@ -371,23 +359,18 @@
 </head>
 <body>
 
-    <!-- 旋轉鏡子碎片圓圈背景 -->
     <canvas id="mirror-ring-canvas"></canvas>
     <div class="gallery-spotlight"></div>
-
-    <!-- 畫面正中央訪客提示框 -->
     <div class="center-toast" id="center-toast"></div>
 
     <button type="button" class="theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️ 白晝畫廊</button>
 
-    <!-- 上方畫廊標題 -->
     <header>
         <div class="gallery-kicker">EXHIBITION ENTRANCE</div>
         <h1>藝美詭計</h1>
         <p>典藏藝廊 — 請憑會員通行證入場</p>
     </header>
 
-    <!-- 登入畫框 -->
     <div class="gallery-frame" id="login-box">
         <h2>賓客簽到</h2>
         <form id="login-form" onsubmit="return false;">
@@ -418,7 +401,6 @@
         <button type="button" class="guest-btn" onclick="guestLogin()">訪客登入</button>
     </div>
 
-    <!-- 建立帳號畫框 -->
     <div class="gallery-frame hidden" id="register-box">
         <h2>登記新賓客</h2>
         <form id="register-form">
@@ -449,9 +431,6 @@
     <div class="exhibition-plaque">INSTALLATION NO. 01 — MIRROR FRAGMENTS IN ORBIT</div>
 
     <script>
-        /* =========================================================
-           1. 背景鏡子碎片圓圈緩慢旋轉動畫 (Canvas)
-        ========================================================= */
         const canvas = document.getElementById('mirror-ring-canvas');
         const ctx = canvas.getContext('2d');
         let width, height, centerX, centerY;
@@ -569,9 +548,6 @@
 
         renderMirrorRings();
 
-        /* =========================================================
-           2. 主題切換與表單互動邏輯
-        ========================================================= */
         function updateThemeBtn() {
             const current = document.documentElement.getAttribute('data-theme');
             document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 白晝畫廊' : '🌙 夜間美術館';
@@ -585,7 +561,6 @@
         }
         updateThemeBtn();
 
-        // 顯示 / 隱藏密碼切換
         const eyeOpenIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
         const eyeOffIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
 
@@ -604,23 +579,17 @@
             }
         }
 
-        // 完全封鎖登入表單內的 Enter 鍵作用
         document.getElementById('login-form').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-            }
+            if (e.key === 'Enter') e.preventDefault();
         });
 
-        // 登入按鈕「帳號密碼正確且滑鼠真實點擊時才跳走」邏輯
         const loginBtn = document.getElementById('login-submit-btn');
         const loginMsgEl = document.getElementById('login-msg');
         let clickEscapeCount = 0;
         const MAX_CLICK_ESCAPES = 6;
 
         loginBtn.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-            }
+            if (e.key === 'Enter' || e.key === ' ') e.preventDefault();
         });
 
         function jumpLoginButton() {
@@ -665,7 +634,6 @@
             }
         }
 
-        // 中央提示框顯示 2 秒後淡出
         const centerToast = document.getElementById('center-toast');
         let toastTimer = null;
 
@@ -677,12 +645,11 @@
             toastTimer = setTimeout(() => {
                 centerToast.classList.remove('show');
                 if (onComplete) {
-                    setTimeout(onComplete, 450); // 等待淡出動畫完成後執行
+                    setTimeout(onComplete, 450);
                 }
             }, 2000);
         }
 
-        // 訪客登入三次對話整人邏輯（中央浮出 2 秒後淡出）
         let guestClickCount = 0;
         let isGuestRedirecting = false;
 
@@ -704,7 +671,6 @@
             }
         }
 
-        // 處理註冊送出
         document.getElementById('register-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const username = document.getElementById('reg-username').value.trim();
@@ -734,7 +700,6 @@
             }
         });
 
-        // 僅監聽滑鼠真實點擊登入按鈕
         loginBtn.addEventListener('click', async (e) => {
             if (e.detail === 0) return;
 
