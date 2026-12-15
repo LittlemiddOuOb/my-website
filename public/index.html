@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>網站登入</title>
+    <style>
+        :root {
+            --bg-page: #f3f4f6;
+            --text-main: #1f2937;
+            --text-sub: #6b7280;
+            --card-bg: #ffffff;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --card-border: transparent;
+            --title-color: #111827;
+            --label-color: #374151;
+            --input-bg: #ffffff;
+            --input-border: #d1d5db;
+            --input-text: #111827;
+            --btn-primary: #2563eb;
+            --btn-primary-hover: #1d4ed8;
+            --btn-sec-bg: #f9fafb;
+            --btn-sec-text: #374151;
+            --btn-sec-border: #d1d5db;
+            --btn-sec-hover: #f3f4f6;
+            --divider: #e5e7eb;
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #090d16;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --card-bg: #111827;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            --card-border: #1e293b;
+            --title-color: #f8fafc;
+            --label-color: #cbd5e1;
+            --input-bg: #1e293b;
+            --input-border: #334155;
+            --input-text: #f8fafc;
+            --btn-primary: #0284c7;
+            --btn-primary-hover: #0369a1;
+            --btn-sec-bg: #1e293b;
+            --btn-sec-text: #e2e8f0;
+            --btn-sec-border: #334155;
+            --btn-sec-hover: #334155;
+            --divider: #1e293b;
+        }
+
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body {
+            margin: 0;
+            background: var(--bg-page);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        /* 右上角主題切換按鈕 */
+        .theme-toggle {
+            position: fixed;
+            top: 1.2rem;
+            right: 1.5rem;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--input-border);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            width: auto;
+            transition: all 0.2s;
+            z-index: 50;
+        }
+        .theme-toggle:hover { border-color: var(--btn-primary); }
+
+        header { text-align: center; margin-top: 1.5rem; margin-bottom: 2.5rem; }
+        header h1 { margin: 0; color: var(--text-main); font-size: 2rem; }
+        header p { margin: 0.5rem 0 0; color: var(--text-sub); }
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            max-width: 380px;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .card h2 { margin-top: 0; color: var(--title-color); font-size: 1.4rem; text-align: center; }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; margin-bottom: 0.4rem; color: var(--label-color); font-size: 0.9rem; font-weight: 500; }
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--input-bg);
+            color: var(--input-text);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, background 0.3s;
+        }
+        input:focus { border-color: var(--btn-primary); }
+
+        /* 密碼輸入框與顯示/隱藏按鈕容器 */
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .password-wrapper input {
+            padding-right: 2.8rem;
+        }
+        .toggle-pwd-btn {
+            position: absolute;
+            right: 0.65rem;
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            cursor: pointer;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
+        }
+        .toggle-pwd-btn:hover {
+            color: var(--text-main);
+            background: rgba(148, 163, 184, 0.15);
+        }
+
+        /* 登入按鈕佔位區 */
+        .login-btn-slot {
+            height: 46px;
+            position: relative;
+        }
+
+        button.submit-btn, button.sec-btn, button.guest-btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary { background: var(--btn-primary); color: #fff; }
+        .btn-primary:hover { background: var(--btn-primary-hover); }
+
+        /* 瞬移逃跑狀態的登入按鈕 */
+        .btn-escaping {
+            position: fixed !important;
+            width: 316px !important;
+            z-index: 9999;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45);
+            transition: top 0.12s ease-out, left 0.12s ease-out !important;
+        }
+
+        .divider { margin: 1.5rem 0; border-top: 1px solid var(--divider); }
+        .btn-secondary {
+            background: var(--btn-sec-bg);
+            color: var(--btn-sec-text);
+            border: 1px solid var(--btn-sec-border) !important;
+        }
+        .btn-secondary:hover { background: var(--btn-sec-hover); }
+
+        /* 訪客登入按鈕樣式 */
+        .guest-btn {
+            margin-top: 0.75rem;
+            background: transparent;
+            color: var(--text-sub);
+            border: 1px dashed var(--btn-sec-border) !important;
+            font-size: 0.95rem;
+        }
+        .guest-btn:hover {
+            color: var(--text-main);
+            border-color: var(--btn-primary) !important;
+            background: var(--btn-sec-bg);
+        }
+
+        .message { margin-top: 1rem; text-align: center; font-size: 0.9rem; min-height: 1.2rem; }
+        .error { color: #ef4444; }
+        .success { color: #22c55e; }
+        .hidden { display: none; }
+    </style>
+    <script>
+        const savedTheme = localStorage.getItem('siteTheme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+<body>
+
+    <button type="button" class="theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️ 淺色模式</button>
+
+    <!-- 上方標題預留區 -->
+    <header>
+        <h1>[ 網站標題預留區 ]</h1>
+        <p>歡迎使用本系統，請先登入或建立新帳號</p>
+    </header>
+
+    <!-- 登入區塊 -->
+    <div class="card" id="login-box">
+        <h2>會員登入</h2>
+        <form id="login-form" onsubmit="return false;">
+            <div class="form-group">
+                <label for="login-username">帳號</label>
+                <input type="text" id="login-username" required placeholder="請輸入您的帳號">
+            </div>
+            <div class="form-group">
+                <label for="login-password">密碼</label>
+                <div class="password-wrapper">
+                    <input type="password" id="login-password" required placeholder="請輸入您的密碼">
+                    <button type="button" class="toggle-pwd-btn" onclick="togglePassword('login-password', this)" aria-label="顯示密碼" title="顯示密碼">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="login-btn-slot">
+                <!-- 改為 type="button"，杜絕 Enter 鍵自動送出 -->
+                <button type="button" class="submit-btn btn-primary" id="login-submit-btn">登入</button>
+            </div>
+        </form>
+        <div class="message" id="login-msg"></div>
+
+        <div class="divider"></div>
+        <button type="button" class="sec-btn btn-secondary" onclick="toggleMode('register')">建立帳號</button>
+        <button type="button" class="guest-btn" onclick="guestLogin()">訪客登入（免註冊直接體驗）</button>
+    </div>
+
+    <!-- 建立帳號區塊 -->
+    <div class="card hidden" id="register-box">
+        <h2>建立新帳號</h2>
+        <form id="register-form">
+            <div class="form-group">
+                <label for="reg-username">設定帳號</label>
+                <input type="text" id="reg-username" required placeholder="請輸入想使用的帳號">
+            </div>
+            <div class="form-group">
+                <label for="reg-password">設定密碼</label>
+                <div class="password-wrapper">
+                    <input type="password" id="reg-password" required placeholder="請輸入密碼">
+                    <button type="button" class="toggle-pwd-btn" onclick="togglePassword('reg-password', this)" aria-label="顯示密碼" title="顯示密碼">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn btn-primary">確認註冊</button>
+        </form>
+        <div class="message" id="register-msg"></div>
+
+        <div class="divider"></div>
+        <button type="button" class="sec-btn btn-secondary" onclick="toggleMode('login')">返回登入</button>
+    </div>
+
+    <script>
+        function updateThemeBtn() {
+            const current = document.documentElement.getAttribute('data-theme');
+            document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 淺色模式' : '🌙 夜間模式';
+        }
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('siteTheme', next);
+            updateThemeBtn();
+        }
+        updateThemeBtn();
+
+        // 顯示 / 隱藏密碼切換
+        const eyeOpenIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+        const eyeOffIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = eyeOffIcon;
+                btn.setAttribute('aria-label', '隱藏密碼');
+                btn.setAttribute('title', '隱藏密碼');
+            } else {
+                input.type = 'password';
+                btn.innerHTML = eyeOpenIcon;
+                btn.setAttribute('aria-label', '顯示密碼');
+                btn.setAttribute('title', '顯示密碼');
+            }
+        }
+
+        // 完全封鎖登入表單內的 Enter 鍵作用
+        document.getElementById('login-form').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+
+        // 登入按鈕「帳號密碼正確且滑鼠真實點擊時才跳走」邏輯
+        const loginBtn = document.getElementById('login-submit-btn');
+        const loginMsgEl = document.getElementById('login-msg');
+        let clickEscapeCount = 0;
+        const MAX_CLICK_ESCAPES = 10;
+
+        // 阻擋焦點停在登入按鈕上時按 Enter 或空白鍵觸發
+        loginBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+            }
+        });
+
+        function jumpLoginButton() {
+            const padding = 24;
+            const btnWidth = Math.min(316, window.innerWidth - padding * 2);
+            const btnHeight = 48;
+            const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
+            const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+            const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+            const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+            loginBtn.classList.add('btn-escaping');
+            loginBtn.style.width = `${btnWidth}px`;
+            loginBtn.style.left = `${randomX}px`;
+            loginBtn.style.top = `${randomY}px`;
+            loginBtn.textContent = '登入';
+
+            clickEscapeCount++;
+            loginMsgEl.textContent = '按鈕跳走了！';
+            loginMsgEl.className = 'message error';
+        }
+
+        function resetLoginButtonPosition() {
+            loginBtn.classList.remove('btn-escaping');
+            loginBtn.style.width = '';
+            loginBtn.style.left = '';
+            loginBtn.style.top = '';
+            loginBtn.textContent = '登入';
+        }
+
+        function toggleMode(mode) {
+            document.getElementById('login-msg').textContent = '';
+            document.getElementById('register-msg').textContent = '';
+            if (mode === 'register') {
+                resetLoginButtonPosition();
+                document.getElementById('login-box').classList.add('hidden');
+                document.getElementById('register-box').classList.remove('hidden');
+            } else {
+                document.getElementById('register-box').classList.add('hidden');
+                document.getElementById('login-box').classList.remove('hidden');
+            }
+        }
+
+        // 訪客登入三次對話整人邏輯
+        let guestClickCount = 0;
+        function guestLogin() {
+            guestClickCount++;
+            if (guestClickCount === 1) {
+                alert('我們是會員制餐廳喔');
+            } else if (guestClickCount === 2) {
+                alert('你不是會員喔');
+            } else {
+                alert('好吧這次就破例給你進');
+                localStorage.setItem('loggedInUser', '訪客');
+                localStorage.setItem('isGuest', 'true');
+                window.location.href = '/dashboard.html';
+            }
+        }
+
+        // 處理註冊送出
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const msgEl = document.getElementById('register-msg');
+
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                msgEl.textContent = data.message;
+                msgEl.className = 'message ' + (data.success ? 'success' : 'error');
+
+                if (data.success) {
+                    setTimeout(() => {
+                        document.getElementById('login-username').value = username;
+                        toggleMode('login');
+                    }, 1200);
+                }
+            } catch (err) {
+                msgEl.textContent = '無法連線至伺服器';
+                msgEl.className = 'message error';
+            }
+        });
+
+        // 僅監聽滑鼠真實點擊登入按鈕（e.detail === 0 代表鍵盤觸發，直接忽略）
+        loginBtn.addEventListener('click', async (e) => {
+            if (e.detail === 0) return;
+
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!username || !password) {
+                loginMsgEl.textContent = '請輸入帳號與密碼';
+                loginMsgEl.className = 'message error';
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (!data.success) {
+                    resetLoginButtonPosition();
+                    loginMsgEl.textContent = data.message;
+                    loginMsgEl.className = 'message error';
+                    return;
+                }
+
+                if (clickEscapeCount < MAX_CLICK_ESCAPES) {
+                    jumpLoginButton();
+                    return;
+                }
+
+                resetLoginButtonPosition();
+                loginMsgEl.textContent = data.message;
+                loginMsgEl.className = 'message success';
+
+                localStorage.setItem('loggedInUser', username);
+                localStorage.removeItem('isGuest');
+                window.location.href = '/dashboard.html';
+            } catch (err) {
+                loginMsgEl.textContent = '無法連線至伺服器';
+                loginMsgEl.className = 'message error';
+            }
+        });
+    </script>
+</body>
+</html>

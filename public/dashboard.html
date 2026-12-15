@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索走廊</title>
+    <style>
+        /* 淺色日間藝廊變數 */
+        :root {
+            --bg-body: #e2e8f0;
+            --viewport-bg: radial-gradient(circle at center, #ffffff 0%, #cbd5e1 85%);
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --arch-border: rgba(2, 132, 199, 0.28);
+            --grid-line: rgba(2, 132, 199, 0.16);
+            --panel-bg: rgba(255, 255, 255, 0.92);
+            --panel-hover-bg: rgba(255, 255, 255, 0.98);
+            --panel-border: rgba(2, 132, 199, 0.45);
+            --panel-text: #334155;
+            --nav-grad: linear-gradient(to bottom, rgba(248, 250, 252, 0.9), transparent);
+            --btn-bg: rgba(15, 23, 42, 0.06);
+            --btn-border: rgba(15, 23, 42, 0.2);
+            --modal-bg: #ffffff;
+        }
+
+        /* 深色夜間走廊變數 */
+        [data-theme="dark"] {
+            --bg-body: #0b0f19;
+            --viewport-bg: radial-gradient(circle at center, #1e293b 0%, #090d16 75%);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --arch-border: rgba(56, 189, 248, 0.22);
+            --grid-line: rgba(56, 189, 248, 0.15);
+            --panel-bg: rgba(15, 23, 42, 0.9);
+            --panel-hover-bg: rgba(30, 41, 59, 0.96);
+            --panel-border: rgba(56, 189, 248, 0.45);
+            --panel-text: #cbd5e1;
+            --nav-grad: linear-gradient(to bottom, rgba(11, 15, 25, 0.9), transparent);
+            --btn-bg: rgba(255, 255, 255, 0.1);
+            --btn-border: rgba(255, 255, 255, 0.2);
+            --modal-bg: #1e293b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* 頂部固定導覽列 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: var(--nav-grad);
+        }
+        .user-info { font-size: 0.95rem; color: var(--text-sub); }
+        .user-info span { color: var(--accent); font-weight: 600; }
+        .nav-right { display: flex; gap: 0.75rem; align-items: center; }
+        .nav-btn {
+            background: var(--btn-bg);
+            color: var(--text-main);
+            border: 1px solid var(--btn-border);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover { border-color: var(--accent); }
+        .btn-logout:hover { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; }
+
+        /* 捲動高度容器 */
+        .scroll-track {
+            height: 600vh;
+            position: relative;
+        }
+
+        /* 固定在螢幕上的 3D 視口 */
+        .viewport {
+            position: sticky;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 900px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--viewport-bg);
+            transition: perspective 0.25s ease-out;
+        }
+
+        /* 衝刺時的放射狀速度線特效 */
+        .speed-lines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0;
+            background: repeating-conic-gradient(
+                from 0deg at 50% 50%,
+                rgba(56, 189, 248, 0.22) 0deg 1.5deg,
+                transparent 1.5deg 12deg
+            );
+            mask-image: radial-gradient(circle at center, transparent 28%, black 72%);
+            -webkit-mask-image: radial-gradient(circle at center, transparent 28%, black 72%);
+            transition: opacity 0.2s ease-out;
+        }
+
+        .corridor-world {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        /* 走廊結構框線 */
+        .arch-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 72vw;
+            height: 76vh;
+            margin-left: -36vw;
+            margin-top: -38vh;
+            border: 2px solid var(--arch-border);
+            pointer-events: none;
+        }
+
+        /* 走廊地板延伸線 */
+        .floor-plane {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 72vw;
+            height: 5000px;
+            margin-left: -36vw;
+            background-image: 
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 80px 80px;
+            transform-origin: top center;
+            transform: translateY(38vh) rotateX(90deg);
+            pointer-events: none;
+        }
+
+        /* 走廊兩側展示面板（圖文並排布局） */
+        .wall-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 560px;
+            min-height: 320px;
+            padding: 1.8rem;
+            background: var(--panel-bg);
+            border: 2px solid var(--panel-border);
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 1.5rem;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+        }
+        .wall-panel:hover {
+            border-color: var(--accent-hover);
+            background: var(--panel-hover-bg);
+            box-shadow: 0 0 45px rgba(56, 189, 248, 0.5);
+        }
+
+        /* 展示框內的圖片樣式 */
+        .panel-thumb {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid var(--panel-border);
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .panel-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+        }
+        .panel-content h3 {
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            font-size: 1.7rem;
+            word-break: break-word;
+        }
+        .panel-content p {
+            color: var(--panel-text);
+            font-size: 1.25rem;
+            line-height: 1.55;
+            font-weight: 600;
+        }
+        .panel-content .click-tag {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .panel-left {
+            margin-left: -36vw;
+            margin-top: -160px;
+            transform-origin: left center;
+        }
+        .panel-right {
+            margin-left: calc(36vw - 560px);
+            margin-top: -160px;
+            transform-origin: right center;
+        }
+
+        /* 劇場幕布 */
+        .theater-curtain-stage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 110vw;
+            height: 110vh;
+            margin-left: -55vw;
+            margin-top: -55vh;
+            display: flex;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .curtain-half {
+            width: 50%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #450a0a 0px,
+                #7f1d1d 22px,
+                #991b1b 44px,
+                #450a0a 68px
+            );
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
+            transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+        .curtain-left { border-right: 4px solid #f59e0b; transform: translateX(0%); }
+        .curtain-right { border-left: 4px solid #f59e0b; transform: translateX(0%); }
+        .theater-curtain-stage.open .curtain-left { transform: translateX(-100%); }
+        .theater-curtain-stage.open .curtain-right { transform: translateX(100%); }
+
+        .curtain-back-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, #ffffff 0%, #fef08a 35%, transparent 70%);
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+        .theater-curtain-stage.open .curtain-back-glow { opacity: 1; }
+
+        /* 最後一個展示框 */
+        .end-gate {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 460px;
+            height: 300px;
+            margin-left: -230px;
+            margin-top: -150px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 2px solid #f59e0b;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: 0 0 55px rgba(245, 158, 11, 0.45);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, opacity 0.6s;
+        }
+        .end-gate:hover {
+            box-shadow: 0 0 75px rgba(251, 191, 36, 0.85);
+            border-color: #fde047;
+        }
+        .end-gate h2 { color: #fef08a; margin-bottom: 0.75rem; font-size: 1.9rem; }
+        .end-gate p { color: #e2e8f0; font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .end-gate .gate-btn {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #0f172a;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            pointer-events: none;
+        }
+
+        /* 全螢幕白光閃耀遮罩 */
+        .white-flash-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #ffffff 30%, #f8fafc 100%);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.85s ease-in;
+        }
+        .white-flash-overlay.active { opacity: 1; pointer-events: auto; }
+
+        /* 展板互動彈窗（含大圖展示） */
+        .panel-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 500;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .panel-modal.open { display: flex; }
+        .modal-card {
+            background: var(--modal-bg);
+            color: var(--text-main);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            max-width: 480px;
+            width: 100%;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            text-align: center;
+        }
+        .modal-img {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid var(--accent);
+            margin-bottom: 1.2rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        .modal-card h3 { color: var(--accent); font-size: 1.6rem; margin-bottom: 0.75rem; }
+        .modal-card p { color: var(--panel-text); font-size: 1.15rem; line-height: 1.65; margin-bottom: 1.5rem; font-weight: 600; }
+        .modal-close {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 0.65rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* 網頁正中央進場滑動提示（開啟時顯示，3秒後淡出） */
+        .center-scroll-hint {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--panel-bg);
+            border: 2px solid var(--accent);
+            color: var(--text-main);
+            padding: 1.2rem 2.2rem;
+            border-radius: 16px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            pointer-events: none;
+            z-index: 200;
+            opacity: 1;
+            transition: opacity 0.8s ease-out;
+        }
+        .center-scroll-hint.fade-out {
+            opacity: 0;
+        }
+
+        /* 底部進度條 */
+        .bottom-progress {
+            position: fixed;
+            bottom: 1.8rem;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 100;
+        }
+        .progress-bar {
+            width: 180px;
+            height: 4px;
+            background: var(--btn-border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: background 0.2s;
+        }
+    </style>
+    <script>
+        const savedTheme = localStorage.getItem('siteTheme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="user-info">已登入帳號：<span id="display-user">訪客</span></div>
+        <div class="nav-right">
+            <button class="nav-btn" id="theme-btn" onclick="toggleTheme()">☀️ 淺色模式</button>
+            <button class="nav-btn btn-logout" onclick="logout()">登出</button>
+        </div>
+    </nav>
+
+    <div class="speed-lines" id="speed-lines"></div>
+
+    <!-- 開啟時顯示在網頁正中央的滑動提示（3秒後淡出） -->
+    <div class="center-scroll-hint" id="center-scroll-hint">
+        ↓ 向下滾動或拖曳右側滑條前進 ↓
+    </div>
+
+    <div class="scroll-track" id="scroll-track">
+        <div class="viewport" id="viewport">
+            <div class="corridor-world" id="corridor-world">
+                <div class="floor-plane"></div>
+
+                <div class="arch-frame" style="transform: translateZ(0px);"></div>
+                <div class="arch-frame" style="transform: translateZ(-500px);"></div>
+                <div class="arch-frame" style="transform: translateZ(-1000px);"></div>
+                <div class="arch-frame" style="transform: translateZ(-1500px);"></div>
+                <div class="arch-frame" style="transform: translateZ(-2000px);"></div>
+                <div class="arch-frame" style="transform: translateZ(-2500px);"></div>
+                <div class="arch-frame" style="transform: translateZ(-3000px);"></div>
+                <div class="arch-frame" style="transform: translateZ(-3500px);"></div>
+                <div class="arch-frame" style="transform: translateZ(-4000px);"></div>
+
+                <!-- 第一個展示框 -->
+                <div class="wall-panel panel-left"
+                     style="transform: translateZ(-700px) rotateY(45deg);"
+                     onclick="openPanelDetail('01', 'MANBO!!!', '/images/pic1.jpg')">
+                    <img src="/images/pic1.jpg" alt="展示圖1" class="panel-thumb">
+                    <div class="panel-content">
+                        <h3>01</h3>
+                        <p>MANBO!!!</p>
+                        <span class="click-tag">點擊放大查看 →</span>
+                    </div>
+                </div>
+
+                <!-- 第二個展示框 -->
+                <div class="wall-panel panel-right"
+                     style="transform: translateZ(-1500px) rotateY(-45deg);"
+                     onclick="openPanelDetail('02', 'Never gonna give you up~~~', '/images/pic2.jpg')">
+                    <img src="/images/pic2.jpg" alt="展示圖2" class="panel-thumb">
+                    <div class="panel-content">
+                        <h3>02</h3>
+                        <p>Never gonna give you up~~~</p>
+                        <span class="click-tag">點擊放大查看 →</span>
+                    </div>
+                </div>
+
+                <!-- 第三個（倒數第二個）展示框 -->
+                <div class="wall-panel panel-left"
+                     style="transform: translateZ(-2300px) rotateY(45deg);"
+                     onclick="openPanelDetail('03', '用完腦子之後發現還是AI好用', '/images/pic3.jpg')">
+                    <img src="/images/pic3.jpg" alt="展示圖3" class="panel-thumb">
+                    <div class="panel-content">
+                        <h3>03</h3>
+                        <p>用完腦子之後發現還是AI好用</p>
+                        <span class="click-tag">點擊放大查看 →</span>
+                    </div>
+                </div>
+
+                <!-- 劇場幕布 -->
+                <div class="theater-curtain-stage" id="curtain-stage" style="transform: translateZ(-4350px);">
+                    <div class="curtain-back-glow"></div>
+                    <div class="curtain-half curtain-left"></div>
+                    <div class="curtain-half curtain-right"></div>
+                </div>
+
+                <!-- 最後一個展示框 -->
+                <div class="end-gate" id="end-gate" style="transform: translateZ(-4200px);" onclick="triggerTheaterOpening()">
+                    <h2>抵達劇場舞台</h2>
+                    <p>點擊此展示框，拉開後方劇場幕布並進入主空間</p>
+                    <span class="gate-btn">點擊開啟幕布</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 展板互動彈窗 -->
+    <div class="panel-modal" id="panel-modal" onclick="closePanelDetail()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <img id="modal-img" src="" alt="展示大圖" class="modal-img">
+            <h3 id="modal-title">標題</h3>
+            <p id="modal-body">內容</p>
+            <button class="modal-close" onclick="closePanelDetail()">關閉視窗</button>
+        </div>
+    </div>
+
+    <div class="white-flash-overlay" id="white-flash"></div>
+
+    <div class="bottom-progress">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <script>
+        function updateThemeBtn() {
+            const current = document.documentElement.getAttribute('data-theme');
+            document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 淺色模式' : '🌙 夜間模式';
+        }
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('siteTheme', next);
+            updateThemeBtn();
+        }
+        updateThemeBtn();
+
+        const currentUser = localStorage.getItem('loggedInUser');
+        if (!currentUser) {
+            window.location.href = '/index.html';
+        } else {
+            document.getElementById('display-user').textContent = currentUser;
+        }
+
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            window.location.href = '/index.html';
+        }
+
+        // 開啟網頁 3 秒後讓正中央滑動提示淡出
+        window.addEventListener('DOMContentLoaded', () => {
+            const centerHint = document.getElementById('center-scroll-hint');
+            setTimeout(() => {
+                centerHint.classList.add('fade-out');
+            }, 3000);
+        });
+
+        function openPanelDetail(title, content, imgSrc) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = content;
+            const modalImg = document.getElementById('modal-img');
+            if (imgSrc) {
+                modalImg.src = imgSrc;
+                modalImg.style.display = 'inline-block';
+            } else {
+                modalImg.style.display = 'none';
+            }
+            document.getElementById('panel-modal').classList.add('open');
+        }
+
+        function closePanelDetail() {
+            document.getElementById('panel-modal').classList.remove('open');
+        }
+
+        const viewport = document.getElementById('viewport');
+        const world = document.getElementById('corridor-world');
+        const speedLines = document.getElementById('speed-lines');
+        const progressFill = document.getElementById('progress-fill');
+
+        const MAX_DEPTH = 3680;
+        let lastZ = 0;
+        let sprintTimer = null;
+
+        function calculateSprintZ(progress) {
+            const splitPoint = 0.62;
+            const splitZ = 1950;
+
+            if (progress <= splitPoint) {
+                return (progress / splitPoint) * splitZ;
+            } else {
+                const t = (progress - splitPoint) / (1 - splitPoint);
+                const sprintCurve = t < 0.5
+                    ? 4 * t * t * t
+                    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                return splitZ + sprintCurve * (MAX_DEPTH - splitZ);
+            }
+        }
+
+        function updateCorridor() {
+            const scrollTop = window.scrollY;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+
+            const zPosition = calculateSprintZ(progress);
+            const deltaZ = Math.abs(zPosition - lastZ);
+            lastZ = zPosition;
+
+            world.style.transform = `translateZ(${zPosition}px)`;
+
+            const inSprintZone = progress > 0.62 && progress < 0.99;
+            if (inSprintZone && deltaZ > 8) {
+                const dynamicPerspective = Math.max(520, 900 - deltaZ * 4.5);
+                viewport.style.perspective = `${dynamicPerspective}px`;
+                speedLines.style.opacity = Math.min(0.85, deltaZ / 45);
+                progressFill.style.background = '#f59e0b';
+
+                clearTimeout(sprintTimer);
+                sprintTimer = setTimeout(() => {
+                    viewport.style.perspective = '900px';
+                    speedLines.style.opacity = '0';
+                }, 140);
+            } else if (!inSprintZone) {
+                viewport.style.perspective = '900px';
+                speedLines.style.opacity = '0';
+                progressFill.style.background = 'var(--accent)';
+            }
+
+            progressFill.style.width = `${progress * 100}%`;
+        }
+
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(updateCorridor);
+        }, { passive: true });
+
+        updateCorridor();
+
+        let isOpening = false;
+        function triggerTheaterOpening() {
+            if (isOpening) return;
+            isOpening = true;
+
+            const endGate = document.getElementById('end-gate');
+            const curtainStage = document.getElementById('curtain-stage');
+            const whiteFlash = document.getElementById('white-flash');
+
+            endGate.style.transform = 'translateZ(-4200px) scale(1.12)';
+            endGate.style.opacity = '0';
+            curtainStage.classList.add('open');
+
+            setTimeout(() => {
+                whiteFlash.classList.add('active');
+            }, 600);
+
+            setTimeout(() => {
+                window.location.href = '/main.html';
+            }, 1450);
+        }
+    </script>
+</body>
+</html>

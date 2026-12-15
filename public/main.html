@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>網站主頁</title>
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --header-bg: #ffffff;
+            --header-border: #e2e8f0;
+            --card-bg: #ffffff;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+            --accent: #2563eb;
+            --btn-bg: #ffffff;
+            --btn-border: #cbd5e1;
+            --btn-text: #334155;
+            --btn-hover: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #090d16;
+            --header-bg: #111827;
+            --header-border: #1e293b;
+            --card-bg: #111827;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent: #38bdf8;
+            --btn-bg: #1e293b;
+            --btn-border: #334155;
+            --btn-text: #e2e8f0;
+            --btn-hover: #334155;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* 進場白光漸退遮罩（銜接前一頁的白光轉場） */
+        .entry-flash {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            pointer-events: none;
+            animation: fadeOutWhite 1s ease-out forwards;
+        }
+        @keyframes fadeOutWhite {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* 頂部導覽列 */
+        header {
+            background: var(--header-bg);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--header-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        header h1 { font-size: 1.4rem; color: var(--text-main); }
+        .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .user-badge { color: var(--text-sub); font-size: 0.95rem; margin-right: 0.5rem; }
+        .user-badge strong { color: var(--accent); }
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--btn-border);
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn:hover { background: var(--btn-hover); }
+        .btn-danger { border-color: rgba(239, 68, 68, 0.4); color: #ef4444; }
+        .btn-danger:hover { background: rgba(239, 68, 68, 0.15); }
+
+        /* 主要內容區 */
+        main {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+        .welcome-banner {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--header-border);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .welcome-banner h2 { font-size: 1.8rem; margin-bottom: 0.75rem; }
+        .welcome-banner p { color: var(--text-sub); line-height: 1.6; }
+    </style>
+    <script>
+        const savedTheme = localStorage.getItem('siteTheme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+<body>
+
+    <div class="entry-flash"></div>
+
+    <header>
+        <h1>[ 網站標題預留區 ]</h1>
+        <div class="nav-actions">
+            <span class="user-badge">歡迎，<strong id="user-name">會員</strong></span>
+            <button class="btn" id="theme-btn" onclick="toggleTheme()">☀️ 淺色模式</button>
+            <a href="/dashboard.html" class="btn">返回走廊</a>
+            <button class="btn btn-danger" onclick="logout()">登出</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="welcome-banner">
+            <h2>已成功進入主網頁</h2>
+            <p>您已穿過 3D 走廊並拉開劇場幕布抵達這裡。接下來您可以在此自由開發網站的核心功能與版面。</p>
+        </div>
+    </main>
+
+    <script>
+        function updateThemeBtn() {
+            const current = document.documentElement.getAttribute('data-theme');
+            document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 淺色模式' : '🌙 夜間模式';
+        }
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('siteTheme', next);
+            updateThemeBtn();
+        }
+        updateThemeBtn();
+
+        const user = localStorage.getItem('loggedInUser');
+        if (!user) {
+            window.location.href = '/index.html';
+        } else {
+            document.getElementById('user-name').textContent = user;
+        }
+
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            window.location.href = '/index.html';
+        }
+    </script>
+</body>
+</html>
