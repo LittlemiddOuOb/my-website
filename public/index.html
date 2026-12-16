@@ -260,9 +260,10 @@
             background: var(--btn-primary-hover);
         }
 
+        /* 瞬移逃跑狀態的登入按鈕（掛載於 body 層級，100% 精準限制於可視視窗內） */
         .btn-escaping {
             position: fixed !important;
-            width: 326px !important;
+            margin: 0 !important;
             z-index: 9999;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
             transition: top 0.12s ease-out, left 0.12s ease-out !important;
@@ -390,7 +391,7 @@
                     </button>
                 </div>
             </div>
-            <div class="login-btn-slot">
+            <div class="login-btn-slot" id="login-btn-slot">
                 <button type="button" class="submit-btn btn-primary" id="login-submit-btn">登入</button>
             </div>
         </form>
@@ -583,27 +584,50 @@
             if (e.key === 'Enter') e.preventDefault();
         });
 
+        // 登入按鈕「帳號密碼正確且滑鼠真實點擊時才跳走，並完整保留在可視畫面內」邏輯
+        const loginBtnSlot = document.getElementById('login-btn-slot');
         const loginBtn = document.getElementById('login-submit-btn');
         const loginMsgEl = document.getElementById('login-msg');
         let clickEscapeCount = 0;
-        const MAX_CLICK_ESCAPES = 6;
+        const MAX_CLICK_ESCAPES = 10;
 
         loginBtn.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') e.preventDefault();
         });
 
         function jumpLoginButton() {
-            const padding = 24;
-            const btnWidth = Math.min(326, window.innerWidth - padding * 2);
-            const btnHeight = 48;
-            const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
-            const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
+            const safeMargin = 20;
+            const viewportW = document.documentElement.clientWidth;
+            const viewportH = document.documentElement.clientHeight;
+            const btnWidth = Math.min(326, Math.max(140, viewportW - safeMargin * 2));
 
-            const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
-            const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+            // 先將按鈕移掛到 body 下，避免受 .gallery-frame 的 backdrop-filter 影響 fixed 座標
+            if (loginBtn.parentElement !== document.body) {
+                const currentRect = loginBtn.getBoundingClientRect();
+                document.body.appendChild(loginBtn);
+                loginBtn.classList.add('btn-escaping');
+                loginBtn.style.width = `${btnWidth}px`;
+                loginBtn.style.left = `${currentRect.left}px`;
+                loginBtn.style.top = `${currentRect.top}px`;
+                // 強制瀏覽器重繪起點位置，讓後續移動有平滑動畫且座標準確
+                void loginBtn.offsetWidth;
+            } else {
+                loginBtn.style.width = `${btnWidth}px`;
+            }
 
-            loginBtn.classList.add('btn-escaping');
-            loginBtn.style.width = `${btnWidth}px`;
+            // 量測按鈕實際渲染後的真實寬高
+            const actualRect = loginBtn.getBoundingClientRect();
+            const actualW = actualRect.width;
+            const actualH = actualRect.height;
+
+            const minX = safeMargin;
+            const minY = safeMargin;
+            const maxX = Math.max(minX, viewportW - actualW - safeMargin);
+            const maxY = Math.max(minY, viewportH - actualH - safeMargin);
+
+            const randomX = Math.min(maxX, Math.max(minX, Math.floor(Math.random() * (maxX - minX + 1)) + minX));
+            const randomY = Math.min(maxY, Math.max(minY, Math.floor(Math.random() * (maxY - minY + 1)) + minY));
+
             loginBtn.style.left = `${randomX}px`;
             loginBtn.style.top = `${randomY}px`;
             loginBtn.textContent = '登入';
@@ -613,7 +637,26 @@
             loginMsgEl.className = 'message error';
         }
 
+        // 若在按鈕逃跑途中調整視窗大小，確保按鈕不會被擠出畫面外
+        window.addEventListener('resize', () => {
+            if (!loginBtn.classList.contains('btn-escaping')) return;
+            const safeMargin = 20;
+            const viewportW = document.documentElement.clientWidth;
+            const viewportH = document.documentElement.clientHeight;
+            const rect = loginBtn.getBoundingClientRect();
+            const maxX = Math.max(safeMargin, viewportW - rect.width - safeMargin);
+            const maxY = Math.max(safeMargin, viewportH - rect.height - safeMargin);
+
+            const clampedX = Math.min(maxX, Math.max(safeMargin, rect.left));
+            const clampedY = Math.min(maxY, Math.max(safeMargin, rect.top));
+            loginBtn.style.left = `${clampedX}px`;
+            loginBtn.style.top = `${clampedY}px`;
+        });
+
         function resetLoginButtonPosition() {
+            if (loginBtn.parentElement !== loginBtnSlot) {
+                loginBtnSlot.appendChild(loginBtn);
+            }
             loginBtn.classList.remove('btn-escaping');
             loginBtn.style.width = '';
             loginBtn.style.left = '';
