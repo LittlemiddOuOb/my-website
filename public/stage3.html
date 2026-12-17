@@ -91,7 +91,7 @@
             letter-spacing: 0.2em;
             color: var(--text-main);
         }
-        .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
         .user-badge {
             color: var(--text-sub);
             font-size: 0.9rem;
@@ -117,6 +117,14 @@
             background: var(--btn-hover);
             border-color: var(--accent);
             color: var(--accent);
+        }
+        .btn-skip {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .btn-skip:hover {
+            background: var(--accent);
+            color: #090a0f;
         }
         .btn-danger:hover {
             border-color: #e11d48;
@@ -278,6 +286,31 @@
             animation: fadeInUp 0.45s ease forwards;
         }
 
+        .next-stage-btn {
+            display: none;
+            margin-top: 1.3rem;
+            padding: 0.85rem 2.4rem;
+            background: var(--accent);
+            color: #090a0f;
+            border: none;
+            border-radius: 2px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .next-stage-btn.show {
+            display: inline-block;
+            animation: fadeInUp 0.55s ease forwards;
+        }
+        .next-stage-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+        }
+
         /* 干擾 1：假系統強制登出警告視窗 */
         .fake-logout-toast {
             position: fixed;
@@ -402,6 +435,82 @@
             opacity: 0.8;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
+
+        /* 禁止跳過彈窗 */
+        .skip-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 10, 15, 0.78);
+            backdrop-filter: blur(8px);
+            z-index: 800;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .skip-modal-overlay.open {
+            display: flex;
+            animation: skipFadeIn 0.22s ease forwards;
+        }
+        @keyframes skipFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .skip-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-page);
+            color: var(--text-main);
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            padding: 2.3rem 2rem;
+            text-align: center;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 36px rgba(212, 175, 55, 0.24);
+            animation: skipPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .skip-modal-card::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1px solid var(--frame-inner-border);
+            pointer-events: none;
+        }
+        @keyframes skipPopIn {
+            from { opacity: 0; transform: scale(0.92) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .skip-modal-kicker {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .skip-modal-quote {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            color: var(--text-main);
+            margin-bottom: 1.6rem;
+        }
+        .skip-modal-btn {
+            padding: 0.75rem 2.2rem;
+            background: var(--accent);
+            color: #090a0f;
+            border: none;
+            border-radius: 2px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .skip-modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35);
+        }
     </style>
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
@@ -431,6 +540,7 @@
         <div class="nav-actions">
             <span class="user-badge">貴賓：<strong id="user-name">訪客</strong></span>
             <button class="btn" id="theme-btn" onclick="toggleTheme()">☀️ 白晝畫廊</button>
+            <button type="button" class="btn btn-skip" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" onclick="showSkipBlockedModal()">跳過關卡 →</button>
             <a href="/dashboard.html" class="btn">返回長廊</a>
             <button class="btn btn-danger" onclick="logout()">離館登出</button>
         </div>
@@ -477,12 +587,30 @@
 
             <div class="puzzle-feedback" id="stage3-feedback">請放開雙手，展品即將開始修復⋯⋯</div>
             <div class="clear-banner" id="stage3-clear-banner"></div>
+            <a href="/stage4.html" class="next-stage-btn" id="to-stage-4-btn">進入第四關</a>
         </div>
 
         <div class="exhibition-plaque">INSTALLATION NO. 05 — DO NOT TOUCH</div>
     </main>
 
+    <!-- 禁止跳過提示彈窗 -->
+    <div class="skip-modal-overlay" id="skip-block-modal" onclick="closeSkipBlockedModal()" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()">
+        <div class="skip-modal-card" onclick="event.stopPropagation()">
+            <div class="skip-modal-kicker">NOTICE · 藝術館聲明</div>
+            <div class="skip-modal-quote">藝術不能被跳過</div>
+            <button type="button" class="skip-modal-btn" onclick="closeSkipBlockedModal()">我知道了</button>
+        </div>
+    </div>
+
     <script>
+        function showSkipBlockedModal() {
+            document.getElementById('skip-block-modal').classList.add('open');
+        }
+        function closeSkipBlockedModal() {
+            document.getElementById('skip-block-modal').classList.remove('open');
+            lastMouseX = null;
+            lastMouseY = null;
+        }
         function updateThemeBtn() {
             const current = document.documentElement.getAttribute('data-theme');
             document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 白晝畫廊' : '🌙 夜間美術館';
@@ -513,6 +641,7 @@
         const timerEl = document.getElementById('stage3-timer');
         const feedbackEl = document.getElementById('stage3-feedback');
         const clearBanner = document.getElementById('stage3-clear-banner');
+        const toStage4Btn = document.getElementById('to-stage-4-btn');
         const exhibitBox = document.getElementById('exhibit-stage-box');
         const geoPieces = document.querySelectorAll('.geo-piece');
         const fakeLogoutToast = document.getElementById('fake-logout-toast');
@@ -522,6 +651,7 @@
         const fakeWinBtn = document.getElementById('fake-win-btn');
 
         let isCleared = false;
+        let isFailed = false;
         let isArmed = false;
         let runStart = 0;
         let rafId = null;
@@ -614,14 +744,15 @@
         }
 
         function resetStage(reasonText) {
-            if (isCleared || !isArmed) return;
+            if (isCleared || isFailed || !isArmed) return;
 
+            isFailed = true;
             failCount++;
             exhibitBox.classList.remove('shatter-shake');
             void exhibitBox.offsetWidth;
             exhibitBox.classList.add('shatter-shake');
 
-            feedbackEl.textContent = reasonText;
+            feedbackEl.textContent = `${reasonText}（懲罰：送回第一關！）`;
             feedbackEl.className = 'puzzle-feedback warn';
 
             isArmed = false;
@@ -632,14 +763,9 @@
 
             setTimeout(() => {
                 if (!isCleared) {
-                    lastMouseX = null;
-                    lastMouseY = null;
-                    isArmed = true;
-                    feedbackEl.textContent = '展品已重新開始修復，這次千萬別動⋯⋯';
-                    feedbackEl.className = 'puzzle-feedback';
-                    startLoop();
+                    window.location.href = '/main.html';
                 }
-            }, 450);
+            }, 1200);
         }
 
         function completeStage3() {
@@ -658,6 +784,7 @@
 
             clearBanner.textContent = '定力滿分！其實題目寫 8 秒、實際偷加成了 10 秒，連假登出跟假的「挑戰成功」都騙不到你！';
             clearBanner.classList.add('show');
+            toStage4Btn.classList.add('show');
         }
 
         // 頁面載入後給予 0.6 秒緩衝，再啟動監聽與倒數
@@ -683,7 +810,9 @@
         });
 
         window.addEventListener('mousemove', (e) => {
-            if (isCleared || !isArmed) return;
+            if (isCleared || isFailed || !isArmed) return;
+            if (document.getElementById('skip-block-modal').classList.contains('open')) return;
+            if (e.target && e.target.closest && e.target.closest('header')) return;
             if (lastMouseX === null || lastMouseY === null) {
                 lastMouseX = e.clientX;
                 lastMouseY = e.clientY;
@@ -691,31 +820,37 @@
             }
             const dist = Math.hypot(e.clientX - lastMouseX, e.clientY - lastMouseY);
             if (dist > 3) {
-                resetStage('滑鼠動到了！展品又散開了，重新倒數！');
+                resetStage('滑鼠動到了！展品又散開了！');
             }
         }, { passive: true });
 
-        window.addEventListener('mousedown', () => {
-            if (!isCleared && isArmed) {
-                resetStage('都說請勿觸碰展品了還亂點！重新倒數！');
+        window.addEventListener('mousedown', (e) => {
+            if (document.getElementById('skip-block-modal').classList.contains('open')) return;
+            if (e.target && e.target.closest && e.target.closest('header')) return;
+            if (!isCleared && !isFailed && isArmed) {
+                resetStage('都說請勿觸碰展品了還亂點！');
             }
         });
 
         window.addEventListener('keydown', () => {
-            if (!isCleared && isArmed) {
-                resetStage('按鍵盤也不行喔！展品散開了，重新倒數！');
+            if (document.getElementById('skip-block-modal').classList.contains('open')) return;
+            if (!isCleared && !isFailed && isArmed) {
+                resetStage('按鍵盤也不行喔！展品散開了！');
             }
         });
 
         window.addEventListener('wheel', () => {
-            if (!isCleared && isArmed) {
-                resetStage('不要偷滑滾輪！展品散開了，重新倒數！');
+            if (document.getElementById('skip-block-modal').classList.contains('open')) return;
+            if (!isCleared && !isFailed && isArmed) {
+                resetStage('不要偷滑滾輪！展品散開了！');
             }
         }, { passive: true });
 
-        window.addEventListener('touchstart', () => {
-            if (!isCleared && isArmed) {
-                resetStage('偵測到觸碰螢幕！展品散開了，重新倒數！');
+        window.addEventListener('touchstart', (e) => {
+            if (document.getElementById('skip-block-modal').classList.contains('open')) return;
+            if (e.target && e.target.closest && e.target.closest('header')) return;
+            if (!isCleared && !isFailed && isArmed) {
+                resetStage('偵測到觸碰螢幕！展品散開了！');
             }
         }, { passive: true });
     </script>

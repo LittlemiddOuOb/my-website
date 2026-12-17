@@ -105,7 +105,7 @@
             letter-spacing: 0.2em;
             color: var(--text-main);
         }
-        .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
         .user-badge {
             color: var(--text-sub);
             font-size: 0.9rem;
@@ -131,6 +131,14 @@
             background: var(--btn-hover);
             border-color: var(--accent);
             color: var(--accent);
+        }
+        .btn-skip {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .btn-skip:hover {
+            background: var(--accent);
+            color: #090a0f;
         }
         .btn-danger:hover {
             border-color: #e11d48;
@@ -303,6 +311,82 @@
             opacity: 0.8;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
+
+        /* 禁止跳過彈窗 */
+        .skip-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 10, 15, 0.78);
+            backdrop-filter: blur(8px);
+            z-index: 800;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .skip-modal-overlay.open {
+            display: flex;
+            animation: skipFadeIn 0.22s ease forwards;
+        }
+        @keyframes skipFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .skip-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-page);
+            color: var(--text-main);
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            padding: 2.3rem 2rem;
+            text-align: center;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 36px rgba(212, 175, 55, 0.24);
+            animation: skipPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .skip-modal-card::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1px solid var(--frame-inner-border);
+            pointer-events: none;
+        }
+        @keyframes skipPopIn {
+            from { opacity: 0; transform: scale(0.92) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .skip-modal-kicker {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .skip-modal-quote {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            color: var(--text-main);
+            margin-bottom: 1.6rem;
+        }
+        .skip-modal-btn {
+            padding: 0.75rem 2.2rem;
+            background: var(--accent);
+            color: #090a0f;
+            border: none;
+            border-radius: 2px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .skip-modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35);
+        }
     </style>
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
@@ -319,6 +403,7 @@
         <div class="nav-actions">
             <span class="user-badge">貴賓：<strong id="user-name">訪客</strong></span>
             <button class="btn" id="theme-btn" onclick="toggleTheme()">☀️ 白晝畫廊</button>
+            <button type="button" class="btn btn-skip" onclick="showSkipBlockedModal()">跳過關卡 →</button>
             <a href="/dashboard.html" class="btn">返回長廊</a>
             <button class="btn btn-danger" onclick="logout()">離館登出</button>
         </div>
@@ -357,7 +442,22 @@
         <div class="exhibition-plaque">INSTALLATION NO. 03 — LITERAL INTERPRETATION</div>
     </main>
 
+    <!-- 禁止跳過提示彈窗 -->
+    <div class="skip-modal-overlay" id="skip-block-modal" onclick="closeSkipBlockedModal()">
+        <div class="skip-modal-card" onclick="event.stopPropagation()">
+            <div class="skip-modal-kicker">NOTICE · 藝術館聲明</div>
+            <div class="skip-modal-quote">藝術不能被跳過</div>
+            <button type="button" class="skip-modal-btn" onclick="closeSkipBlockedModal()">我知道了</button>
+        </div>
+    </div>
+
     <script>
+        function showSkipBlockedModal() {
+            document.getElementById('skip-block-modal').classList.add('open');
+        }
+        function closeSkipBlockedModal() {
+            document.getElementById('skip-block-modal').classList.remove('open');
+        }
         function updateThemeBtn() {
             const current = document.documentElement.getAttribute('data-theme');
             document.getElementById('theme-btn').textContent = current === 'dark' ? '☀️ 白晝畫廊' : '🌙 夜間美術館';
