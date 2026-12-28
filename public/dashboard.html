@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>藝美詭計 — 典藏長廊</title>
     <style>
         /* 淺色白晝畫廊變數 */
@@ -25,6 +25,11 @@
             --btn-border: #c8beae;
             --modal-bg: #f4f3ef;
             --speed-color: rgba(154, 123, 79, 0.22);
+            --corridor-w: 72vw;
+            --corridor-h: 76vh;
+            --panel-w: min(560px, 44vw);
+            --panel-rot: 45deg;
+            --end-gate-w: min(460px, 78vw);
         }
 
         /* 深色夜間美術館變數 */
@@ -122,6 +127,7 @@
             top: 0;
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
             perspective: 900px;
             display: flex;
@@ -161,10 +167,10 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 72vw;
-            height: 76vh;
-            margin-left: -36vw;
-            margin-top: -38vh;
+            width: var(--corridor-w);
+            height: var(--corridor-h);
+            margin-left: calc(var(--corridor-w) / -2);
+            margin-top: calc(var(--corridor-h) / -2);
             border: 1px solid var(--arch-border);
             pointer-events: none;
         }
@@ -174,15 +180,15 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 72vw;
+            width: var(--corridor-w);
             height: 5000px;
-            margin-left: -36vw;
+            margin-left: calc(var(--corridor-w) / -2);
             background-image: 
                 linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
                 linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
             background-size: 80px 80px;
             transform-origin: top center;
-            transform: translateY(38vh) rotateX(90deg);
+            transform: translateY(calc(var(--corridor-h) / 2)) rotateX(90deg);
             pointer-events: none;
         }
 
@@ -191,9 +197,9 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 560px;
-            min-height: 320px;
-            padding: 2rem;
+            width: var(--panel-w);
+            min-height: 290px;
+            padding: 1.85rem;
             background: var(--panel-bg);
             border: 1px solid var(--panel-border);
             border-radius: 2px;
@@ -202,7 +208,7 @@
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: 1.6rem;
+            gap: 1.5rem;
             cursor: pointer;
             user-select: none;
             transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
@@ -222,8 +228,8 @@
 
         /* 展示框內的圖片樣式 */
         .panel-thumb {
-            width: 216px;
-            height: 216px;
+            width: clamp(135px, 16vw, 216px);
+            height: clamp(135px, 16vw, 216px);
             object-fit: cover;
             border-radius: 2px;
             border: 1px solid var(--panel-border);
@@ -260,14 +266,14 @@
         }
 
         .panel-left {
-            margin-left: -36vw;
-            margin-top: -160px;
+            margin-left: calc(var(--corridor-w) / -2);
             transform-origin: left center;
+            transform: translateY(-50%) translateZ(var(--panel-z, -700px)) rotateY(var(--panel-rot));
         }
         .panel-right {
-            margin-left: calc(36vw - 560px);
-            margin-top: -160px;
+            margin-left: calc(var(--corridor-w) / 2 - var(--panel-w));
             transform-origin: right center;
+            transform: translateY(-50%) translateZ(var(--panel-z, -1500px)) rotateY(calc(var(--panel-rot) * -1));
         }
 
         /* 劇場幕布 */
@@ -316,10 +322,10 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 460px;
-            height: 300px;
-            margin-left: -230px;
-            margin-top: -150px;
+            width: var(--end-gate-w);
+            min-height: 270px;
+            margin-left: calc(var(--end-gate-w) / -2);
+            transform: translateY(-50%) translateZ(-4200px);
             background: rgba(15, 18, 26, 0.94);
             border: 1px solid #d4af37;
             border-radius: 2px;
@@ -415,8 +421,8 @@
             pointer-events: none;
         }
         .modal-img {
-            width: 240px;
-            height: 240px;
+            width: min(240px, 60vw);
+            height: min(240px, 60vw);
             object-fit: cover;
             border-radius: 2px;
             border: 1px solid var(--accent);
@@ -460,6 +466,8 @@
             border: 1px solid var(--accent);
             color: var(--text-main);
             padding: 1.3rem 2.4rem;
+            max-width: calc(100vw - 2rem);
+            width: max-content;
             border-radius: 2px;
             font-size: 1.1rem;
             font-weight: 500;
@@ -504,7 +512,121 @@
             background: var(--accent);
             transition: background 0.2s;
         }
+
+        @media (max-width: 1024px) {
+            :root {
+                --corridor-w: 84vw;
+                --panel-w: min(440px, 52vw);
+                --panel-rot: 36deg;
+            }
+            .wall-panel {
+                padding: 1.45rem;
+                gap: 1.15rem;
+                min-height: 240px;
+            }
+            .panel-content h3 {
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+            }
+            .panel-content p {
+                font-size: 1.05rem;
+            }
+        }
+
+        @media (max-width: 680px) {
+            :root {
+                --corridor-w: 92vw;
+                --corridor-h: 70dvh;
+                --panel-w: min(260px, 64vw);
+                --panel-rot: 22deg;
+                --end-gate-w: min(350px, 86vw);
+            }
+            .navbar {
+                padding: max(0.7rem, env(safe-area-inset-top)) 0.85rem 0.7rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .nav-left {
+                width: 100%;
+                justify-content: center;
+                gap: 0.75rem;
+                flex-wrap: wrap;
+            }
+            .brand-mark {
+                font-size: 1.02rem;
+            }
+            .user-info {
+                font-size: 0.8rem;
+            }
+            .nav-right {
+                width: 100%;
+                justify-content: center;
+                gap: 0.45rem;
+                flex-wrap: wrap;
+            }
+            .nav-btn {
+                padding: 0.38rem 0.7rem;
+                font-size: 0.78rem;
+                letter-spacing: 0.04em;
+                min-height: 34px;
+            }
+            .wall-panel {
+                flex-direction: column;
+                text-align: center;
+                min-height: auto;
+                padding: 1.05rem 0.9rem;
+                gap: 0.75rem;
+            }
+            .wall-panel::before {
+                inset: 6px;
+            }
+            .panel-thumb {
+                width: min(145px, 40vw);
+                height: min(145px, 40vw);
+            }
+            .panel-content h3 {
+                font-size: 1.08rem;
+                margin-bottom: 0.35rem;
+                letter-spacing: 0.12em;
+            }
+            .panel-content p {
+                font-size: 0.94rem;
+                line-height: 1.5;
+            }
+            .panel-content .click-tag {
+                margin-top: 0.55rem;
+                font-size: 0.78rem;
+            }
+            .end-gate {
+                min-height: 220px;
+                padding: 1.5rem 1.2rem;
+            }
+            .end-gate h2 {
+                font-size: 1.35rem;
+                letter-spacing: 0.14em;
+            }
+            .end-gate p {
+                font-size: 0.88rem;
+                margin-bottom: 1.15rem;
+            }
+            .end-gate .gate-btn {
+                padding: 0.7rem 1.7rem;
+                font-size: 0.92rem;
+            }
+            .center-scroll-hint {
+                padding: 0.95rem 1.35rem;
+                font-size: 0.92rem;
+                letter-spacing: 0.08em;
+            }
+            .bottom-progress {
+                bottom: max(1rem, env(safe-area-inset-bottom));
+            }
+            .progress-bar {
+                width: min(160px, 48vw);
+            }
+        }
     </style>
+    <link rel="stylesheet" href="/responsive.css">
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -518,6 +640,7 @@
             <div class="user-info">貴賓：<span id="display-user">訪客</span></div>
         </div>
         <div class="nav-right">
+            <a href="/victory.html" class="nav-btn" style="text-decoration:none;">🏆 通關殿堂</a>
             <button class="nav-btn" id="theme-btn" onclick="toggleTheme()">☀️ 白晝畫廊</button>
             <button class="nav-btn btn-logout" onclick="logout()">離館登出</button>
         </div>
@@ -526,7 +649,7 @@
     <div class="speed-lines" id="speed-lines"></div>
 
     <div class="center-scroll-hint" id="center-scroll-hint">
-        ↓ 向下滾動或拖曳右側滑條前進 ↓
+        ↓ 向下滑動或滾動前進 ↓
     </div>
 
     <div class="scroll-track" id="scroll-track">
@@ -546,7 +669,7 @@
 
                 <!-- 第一個展示框 -->
                 <div class="wall-panel panel-left"
-                     style="transform: translateZ(-700px) rotateY(45deg);"
+                     style="--panel-z: -700px;"
                      onclick="openPanelDetail('EXHIBIT 01', 'MANBO!!!', '/images/pic1.jpg')">
                     <img src="/images/pic1.jpg" alt="展示圖1" class="panel-thumb">
                     <div class="panel-content">
@@ -558,7 +681,7 @@
 
                 <!-- 第二個展示框 -->
                 <div class="wall-panel panel-right"
-                     style="transform: translateZ(-1500px) rotateY(-45deg);"
+                     style="--panel-z: -1500px;"
                      onclick="openPanelDetail('EXHIBIT 02', 'Never gonna give you up~~~', '/images/pic2.jpg')">
                     <img src="/images/pic2.jpg" alt="展示圖2" class="panel-thumb">
                     <div class="panel-content">
@@ -570,7 +693,7 @@
 
                 <!-- 第三個（倒數第二個）展示框 -->
                 <div class="wall-panel panel-left"
-                     style="transform: translateZ(-2300px) rotateY(45deg);"
+                     style="--panel-z: -2300px;"
                      onclick="openPanelDetail('EXHIBIT 03', '用完腦子之後發現還是AI好用', '/images/pic3.jpg')">
                     <img src="/images/pic3.jpg" alt="展示圖3" class="panel-thumb">
                     <div class="panel-content">
@@ -588,7 +711,7 @@
                 </div>
 
                 <!-- 最後一個展示框 -->
-                <div class="end-gate" id="end-gate" style="transform: translateZ(-4200px);" onclick="triggerTheaterOpening()">
+                <div class="end-gate" id="end-gate" onclick="triggerTheaterOpening()">
                     <h2>抵達劇場舞台</h2>
                     <p>點擊此展框，拉開後方劇場幕布並進入主空間</p>
                     <span class="gate-btn">開啟幕布</span>
@@ -687,6 +810,12 @@
             }
         }
 
+        function getBasePerspective() {
+            if (window.innerWidth <= 680) return 640;
+            if (window.innerWidth <= 1024) return 780;
+            return 900;
+        }
+
         function updateCorridor() {
             const scrollTop = window.scrollY;
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -698,19 +827,20 @@
 
             world.style.transform = `translateZ(${zPosition}px)`;
 
+            const basePerspective = getBasePerspective();
             const inSprintZone = progress > 0.62 && progress < 0.99;
             if (inSprintZone && deltaZ > 8) {
-                const dynamicPerspective = Math.max(520, 900 - deltaZ * 4.5);
+                const dynamicPerspective = Math.max(basePerspective * 0.58, basePerspective - deltaZ * 4.5);
                 viewport.style.perspective = `${dynamicPerspective}px`;
                 speedLines.style.opacity = Math.min(0.85, deltaZ / 45);
 
                 clearTimeout(sprintTimer);
                 sprintTimer = setTimeout(() => {
-                    viewport.style.perspective = '900px';
+                    viewport.style.perspective = `${getBasePerspective()}px`;
                     speedLines.style.opacity = '0';
                 }, 140);
             } else if (!inSprintZone) {
-                viewport.style.perspective = '900px';
+                viewport.style.perspective = `${basePerspective}px`;
                 speedLines.style.opacity = '0';
             }
 
@@ -720,6 +850,9 @@
         window.addEventListener('scroll', () => {
             requestAnimationFrame(updateCorridor);
         }, { passive: true });
+        window.addEventListener('resize', () => {
+            requestAnimationFrame(updateCorridor);
+        });
 
         updateCorridor();
 
@@ -732,7 +865,7 @@
             const curtainStage = document.getElementById('curtain-stage');
             const whiteFlash = document.getElementById('white-flash');
 
-            endGate.style.transform = 'translateZ(-4200px) scale(1.12)';
+            endGate.style.transform = 'translateY(-50%) translateZ(-4200px) scale(1.12)';
             endGate.style.opacity = '0';
             curtainStage.classList.add('open');
 

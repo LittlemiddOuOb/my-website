@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>藝美詭計 — 第五關</title>
     <style>
         /* 淺色白晝畫廊變數 */
@@ -544,18 +544,24 @@
 
         @media (max-width: 540px) {
             .puzzle-frame {
-                padding: 1.7rem 1.1rem;
+                padding: 1.45rem 0.95rem;
+            }
+            .status-row {
+                font-size: 0.82rem;
+                flex-wrap: wrap;
+                gap: 0.4rem;
             }
             .number-board {
-                height: 330px;
+                height: clamp(360px, 56dvh, 450px);
             }
             .num-node {
-                width: 40px;
-                height: 40px;
-                font-size: 0.98rem;
+                width: clamp(38px, 11vw, 46px);
+                height: clamp(38px, 11vw, 46px);
+                font-size: 1rem;
             }
         }
     </style>
+    <link rel="stylesheet" href="/responsive.css">
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -682,10 +688,16 @@
             return arr;
         }
 
-        /* 使用 5x3 網格加隨機偏移並洗牌，確保 15 顆數字散落不同位置且絕不重疊 */
+        /* 桌機使用 5x3、手機直式改為 3x5 網格加隨機偏移並洗牌，確保 15 顆數字在任何螢幕皆絕不重疊 */
+        let lastBoardPortrait = null;
+        function isCompactBoard() {
+            return window.innerWidth <= 540;
+        }
         function generateScatteredPositions() {
-            const cols = 5;
-            const rows = 3;
+            const portrait = isCompactBoard();
+            lastBoardPortrait = portrait;
+            const cols = portrait ? 3 : 5;
+            const rows = portrait ? 5 : 3;
             const cellW = 100 / cols;
             const cellH = 100 / rows;
             const positions = [];
@@ -694,17 +706,23 @@
                 for (let c = 0; c < cols; c++) {
                     const centerX = (c + 0.5) * cellW;
                     const centerY = (r + 0.5) * cellH;
-                    const jitterX = (Math.random() - 0.5) * 7;  // ±3.5%
-                    const jitterY = (Math.random() - 0.5) * 13; // ±6.5%
+                    const jitterX = (Math.random() - 0.5) * (portrait ? 11 : 7);
+                    const jitterY = (Math.random() - 0.5) * (portrait ? 7 : 13);
                     positions.push({
-                        x: Math.min(91, Math.max(9, centerX + jitterX)),
-                        y: Math.min(87, Math.max(13, centerY + jitterY))
+                        x: Math.min(89, Math.max(11, centerX + jitterX)),
+                        y: Math.min(90, Math.max(10, centerY + jitterY))
                     });
                 }
             }
 
             return shuffleArray(positions);
         }
+
+        window.addEventListener('resize', () => {
+            if (startTime === null && !isCleared && !isFailed && isCompactBoard() !== lastBoardPortrait) {
+                initBoard();
+            }
+        });
 
         function updateStatus() {
             const completed = nextExpected - 1;

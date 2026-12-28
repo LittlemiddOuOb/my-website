@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>藝美詭計 — 第六關：休息時間 藝術品觀賞時間</title>
     <style>
         /* 淺色白晝畫廊變數 */
@@ -709,19 +709,38 @@
 
         @media (max-width: 600px) {
             .puzzle-frame {
-                padding: 1.7rem 1.1rem;
+                padding: 1.45rem 0.95rem;
+            }
+            .status-row {
+                font-size: 0.82rem;
+                justify-content: center;
             }
             .exhibit-card {
-                padding: 1.5rem 1.15rem;
+                padding: 1.4rem 1rem;
+                min-height: 260px;
+                gap: 1rem;
             }
             .joke-setup {
-                font-size: 1.16rem;
+                font-size: clamp(1.04rem, 4vw, 1.18rem);
+                line-height: 1.7;
+            }
+            .answer-panel {
+                padding: 0.95rem 1rem;
             }
             .answer-text {
-                font-size: 1.05rem;
+                font-size: 0.98rem;
+            }
+            .next-btn-wrap {
+                width: 100%;
+            }
+            .next-exhibit-btn {
+                width: 100%;
+                max-width: 280px;
+                padding: 0.8rem 1.4rem;
             }
         }
     </style>
+    <link rel="stylesheet" href="/responsive.css">
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -883,7 +902,6 @@
 
         const EXHIBITS_PER_TOUR = 3;
         const ANSWER_REVEAL_MS = 8000;   // 答案在 8 秒後自動顯現
-        const RESPECT_WAIT_MS = 3000;    // 答案出現後 3 秒內按下一題視為失敗
 
         const progressEl = document.getElementById('progress-display');
         const watchStatusEl = document.getElementById('watch-status');
@@ -913,7 +931,6 @@
         let isModalOpen = false;
         let answerRevealed = false;
         let exhibitShownAt = 0;
-        let answerRevealedAt = 0;
         let revealTimeoutId = null;
         let progressRafId = null;
         let kickIntervalId = null;
@@ -965,7 +982,6 @@
             const item = tourExhibits[index];
 
             answerRevealed = false;
-            answerRevealedAt = 0;
             exhibitShownAt = performance.now();
 
             exhibitCardEl.className = 'exhibit-card';
@@ -1000,7 +1016,6 @@
             revealTimeoutId = setTimeout(() => {
                 if (isModalOpen || isCleared) return;
                 answerRevealed = true;
-                answerRevealedAt = performance.now();
                 revealFillEl.style.width = '100%';
 
                 exhibitCardEl.classList.add('revealed');
@@ -1073,13 +1088,8 @@
         nextExhibitBtnEl.addEventListener('click', () => {
             if (isCleared || isModalOpen) return;
 
-            // 答案尚未顯現（未滿 8 秒）或答案出現後 3 秒內按下一題，皆視為失敗
+            // 答案尚未顯現（未滿 8 秒）就按下一題，視為失敗
             if (!answerRevealed) {
-                triggerFail();
-                return;
-            }
-            const sinceRevealMs = performance.now() - answerRevealedAt;
-            if (sinceRevealMs < RESPECT_WAIT_MS) {
                 triggerFail();
                 return;
             }

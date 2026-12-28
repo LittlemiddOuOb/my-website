@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>藝美詭計 — 第四關</title>
     <style>
         /* 淺色白晝畫廊變數 */
@@ -393,7 +393,7 @@
         }
 
         .question-prompt {
-            font-size: 1.24rem;
+            font-size: clamp(1.02rem, 3.5vw, 1.24rem);
             font-weight: 500;
             line-height: 1.6;
             letter-spacing: 0.07em;
@@ -768,17 +768,57 @@
         }
 
         @media (max-width: 580px) {
+            .quiz-status-bar {
+                justify-content: center;
+                font-size: 0.8rem;
+            }
+            .quiz-stage-box {
+                padding: 1.25rem 0.9rem;
+                min-height: 270px;
+            }
             .options-area {
                 grid-template-columns: 1fr;
+                gap: 0.65rem;
+            }
+            .quiz-opt-btn {
+                padding: 0.8rem 0.85rem;
+                font-size: 0.96rem;
+                min-height: 44px;
             }
             .size-huge {
-                width: 100% !important;
+                width: min(270px, 96%) !important;
+                min-height: 68px;
+                font-size: 1.12rem !important;
+                padding: 0.95rem 1rem !important;
+            }
+            .size-large {
+                width: min(205px, 78%) !important;
+                min-height: 54px;
+                font-size: 0.98rem !important;
+                padding: 0.72rem 0.85rem !important;
+            }
+            .size-medium {
+                width: min(162px, 60%) !important;
+                min-height: 44px;
+                font-size: 0.88rem !important;
+                padding: 0.52rem 0.7rem !important;
+            }
+            .size-tiny {
+                width: min(98px, 38%) !important;
+                min-height: 34px;
+                font-size: 0.74rem !important;
             }
             .puzzle-frame {
-                padding: 1.7rem 1.1rem;
+                padding: 1.45rem 0.95rem;
+            }
+            .start-quiz-btn {
+                width: 100%;
+                max-width: 260px;
+                padding: 0.82rem 1.4rem;
             }
         }
     </style>
+    <link rel="stylesheet" href="/responsive.css">
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);

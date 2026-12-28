@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>藝美詭計 — 第三關</title>
     <style>
         /* 淺色白晝畫廊變數 */
@@ -196,7 +196,7 @@
         }
 
         .countdown-display {
-            font-size: 2.6rem;
+            font-size: clamp(2rem, 8vw, 2.6rem);
             font-weight: 500;
             letter-spacing: 0.12em;
             color: var(--accent);
@@ -220,8 +220,8 @@
 
         .exhibit-stage-box {
             position: relative;
-            width: 280px;
-            height: 280px;
+            width: min(280px, 72vw);
+            aspect-ratio: 1 / 1;
             background: var(--art-canvas-bg);
             border: 1px solid var(--frame-border);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
@@ -314,9 +314,9 @@
         /* 干擾 1：假系統強制登出警告視窗 */
         .fake-logout-toast {
             position: fixed;
-            right: 2rem;
-            bottom: 2rem;
-            width: 320px;
+            right: clamp(0.75rem, 3vw, 2rem);
+            bottom: max(clamp(0.75rem, 3vw, 2rem), env(safe-area-inset-bottom));
+            width: min(320px, calc(100vw - 1.5rem));
             background: #160c10;
             color: #f8fafc;
             border: 1px solid #e11d48;
@@ -368,13 +368,13 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) scale(0.9);
-            width: 340px;
+            width: min(340px, calc(100vw - 2rem));
             background: var(--frame-bg);
             color: var(--text-main);
             border: 1px solid var(--accent);
             box-shadow: 0 24px 65px rgba(0, 0, 0, 0.72), 0 0 36px rgba(212, 175, 55, 0.32);
             backdrop-filter: blur(14px);
-            padding: 2rem 1.8rem;
+            padding: clamp(1.4rem, 4vw, 2rem) clamp(1.2rem, 4vw, 1.8rem);
             border-radius: 2px;
             z-index: 650;
             text-align: center;
@@ -512,6 +512,7 @@
             box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35);
         }
     </style>
+    <link rel="stylesheet" href="/responsive.css">
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -803,11 +804,19 @@
             e.stopPropagation();
             resetStage('被假登出通知騙到了吧！展品又散開了，重來！');
         });
+        fakeLogoutBtn.addEventListener('touchstart', (e) => {
+            e.stopPropagation();
+            resetStage('被假登出通知騙到了吧！展品又散開了，重來！');
+        }, { passive: true });
 
         fakeWinBtn.addEventListener('mousedown', (e) => {
             e.stopPropagation();
             resetStage('那是假的「挑戰成功」喔！倒數還沒結束，重來！');
         });
+        fakeWinBtn.addEventListener('touchstart', (e) => {
+            e.stopPropagation();
+            resetStage('那是假的「挑戰成功」喔！倒數還沒結束，重來！');
+        }, { passive: true });
 
         window.addEventListener('mousemove', (e) => {
             if (isCleared || isFailed || !isArmed) return;

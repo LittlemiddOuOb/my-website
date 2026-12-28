@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>藝美詭計 — 第七關：獎勵關</title>
     <style>
         /* 淺色白晝畫廊變數 */
@@ -240,8 +240,8 @@
         }
 
         .pedestal-visual {
-            width: 170px;
-            height: 160px;
+            width: clamp(120px, 34vw, 170px);
+            height: clamp(114px, 32vw, 160px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -249,8 +249,8 @@
         }
         .pedestal-glow {
             position: absolute;
-            width: 120px;
-            height: 120px;
+            width: 72%;
+            height: 75%;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, transparent 70%);
             animation: softPulse 3s ease-in-out infinite;
@@ -263,8 +263,8 @@
         .pedestal-svg {
             position: relative;
             z-index: 1;
-            width: 148px;
-            height: 148px;
+            width: 88%;
+            height: 88%;
             filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
         }
 
@@ -553,19 +553,27 @@
 
         @media (max-width: 600px) {
             .puzzle-frame {
-                padding: 1.7rem 1.1rem;
+                padding: 1.45rem 0.95rem;
             }
             .exhibit-card {
-                padding: 1.6rem 1.15rem;
+                padding: 1.45rem 1rem;
+                gap: 1.05rem;
             }
             .curator-prompt {
-                font-size: 1.2rem;
+                font-size: clamp(1.08rem, 4.2vw, 1.24rem);
+            }
+            .choice-actions {
+                gap: 0.75rem;
             }
             .choice-btn {
                 width: 100%;
+                min-width: 0;
+                padding: 0.82rem 1.4rem;
+                font-size: 0.98rem;
             }
         }
     </style>
+    <link rel="stylesheet" href="/responsive.css">
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -580,7 +588,7 @@
         <div class="nav-actions">
             <span class="user-badge">貴賓：<strong id="user-name">訪客</strong></span>
             <button class="btn" id="theme-btn" onclick="toggleTheme()">☀️ 白晝畫廊</button>
-            <a href="/dashboard.html" class="btn btn-skip" id="skip-stage-btn" title="已是最後一關，返回典藏長廊">跳過關卡 →</a>
+            <a href="/stage8.html" class="btn btn-skip" id="skip-stage-btn" title="跳過本關，前往第八關">跳過關卡 →</a>
             <a href="/dashboard.html" class="btn">返回長廊</a>
             <button class="btn btn-danger" onclick="logout()">離館登出</button>
         </div>
@@ -633,7 +641,7 @@
             <div class="puzzle-feedback" id="stage7-feedback">面對我盛情難卻的厚禮，請做出你的決定。</div>
             <div class="clear-banner" id="stage7-clear-banner"></div>
             <div class="clear-actions" id="clear-actions">
-                <a href="/dashboard.html" class="next-stage-btn">返回典藏長廊</a>
+                <a href="/stage8.html" class="next-stage-btn">進入第八關（最終關）</a>
                 <button type="button" class="replay-btn" onclick="resetStage7()">再玩一次</button>
             </div>
         </div>
@@ -660,7 +668,7 @@
             <div class="modal-quote">收下不行、拒絕也不行，直接「跳過關卡」才是唯一正解！</div>
             <div class="modal-meta">你成功識破了我在獎勵關設下的雙重陷阱！</div>
             <div class="modal-actions">
-                <a href="/dashboard.html" class="next-stage-btn">返回典藏長廊</a>
+                <a href="/stage8.html" class="next-stage-btn">進入第八關（最終關）</a>
                 <button type="button" class="replay-btn" onclick="closeClearModal()">留在此頁</button>
             </div>
         </div>

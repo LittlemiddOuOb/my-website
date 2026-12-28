@@ -1,0 +1,249 @@
+/* ==========================================================================
+   藝美詭計 — 全站響應式設計 (RWD) 共用樣式
+   支援桌機、平板、手機直式與橫式自動等比縮放與觸控體驗最佳化
+   ========================================================================== */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+.wall-panel,
+.end-gate,
+.painting-box,
+.black-tile {
+    touch-action: manipulation;
+}
+
+img,
+svg,
+canvas {
+    max-width: 100%;
+}
+
+/* 防止 iOS 焦點輸入自動放大，同時維持桌機既有尺寸 */
+@media (hover: none) and (pointer: coarse) {
+    input,
+    textarea,
+    select {
+        font-size: max(16px, 1rem);
+    }
+}
+
+/* ===== 頂部美術館導覽列：全關卡共用響應式 ===== */
+header:not(.entry-header) {
+    gap: 0.75rem 1.2rem;
+    flex-wrap: wrap;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+header:not(.entry-header) h1 {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.nav-actions {
+    gap: 0.55rem;
+}
+
+.nav-actions .btn {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 主畫框與字級流體微調 */
+.gallery-kicker {
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.stage-title {
+    font-size: clamp(1.22rem, 3.8vw, 1.75rem);
+    line-height: 1.45;
+}
+
+.stage-subtitle,
+.stage3-subtitle {
+    font-size: clamp(0.84rem, 2.5vw, 0.96rem);
+    line-height: 1.6;
+}
+
+.puzzle-feedback {
+    font-size: clamp(0.84rem, 2.5vw, 0.98rem);
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.clear-banner {
+    font-size: clamp(0.98rem, 3vw, 1.24rem);
+    padding: clamp(0.95rem, 3vw, 1.25rem) clamp(1rem, 4vw, 2.1rem);
+    max-width: 100%;
+}
+
+.exhibition-plaque {
+    text-align: center;
+    padding: 0 0.75rem;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+/* 彈窗在任何螢幕高度都不裁切內容 */
+.skip-modal-card,
+.clear-modal-card,
+.respect-modal-card,
+.modal-card,
+.victory-modal-overlay .certificate-card {
+    max-height: 90dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ===== 平板尺寸（<= 900px） ===== */
+@media (max-width: 900px) {
+    header:not(.entry-header) {
+        padding: 0.9rem 1.25rem;
+    }
+
+    main {
+        margin: 1.4rem auto 2rem;
+        padding: 0 1rem;
+    }
+
+    .puzzle-frame {
+        padding: 2rem 1.5rem;
+    }
+}
+
+/* ===== 手機直式與小尺寸裝置（<= 640px） ===== */
+@media (max-width: 640px) {
+    header:not(.entry-header) {
+        padding: 0.75rem 0.9rem;
+        justify-content: center;
+        text-align: center;
+        gap: 0.55rem;
+    }
+
+    header:not(.entry-header) h1 {
+        font-size: 1.15rem;
+        letter-spacing: 0.16em;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-actions {
+        width: 100%;
+        justify-content: center;
+        gap: 0.42rem;
+    }
+
+    .user-badge {
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+        font-size: 0.82rem;
+        margin-bottom: 0.1rem;
+    }
+
+    .nav-actions .btn {
+        padding: 0.42rem 0.72rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        min-height: 36px;
+    }
+
+    main {
+        margin: 1rem auto 1.6rem;
+        padding: 0 0.75rem;
+    }
+
+    .gallery-kicker {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        margin-bottom: 0.65rem;
+    }
+
+    .puzzle-frame {
+        padding: 1.45rem 1rem 1.35rem;
+    }
+
+    .puzzle-frame::before {
+        inset: 6px;
+    }
+
+    .stage-title {
+        letter-spacing: 0.1em;
+        margin-bottom: 1rem;
+    }
+
+    .stage3-subtitle {
+        margin-top: -0.45rem;
+        margin-bottom: 1rem;
+    }
+
+    .next-stage-btn,
+    .replay-btn {
+        width: 100%;
+        max-width: 300px;
+        padding: 0.78rem 1.25rem;
+        font-size: 0.92rem;
+        letter-spacing: 0.14em;
+        text-align: center;
+    }
+
+    .clear-actions {
+        width: 100%;
+    }
+
+    .exhibition-plaque {
+        margin-top: 1.1rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+    }
+
+    .skip-modal-overlay,
+    .clear-modal-overlay,
+    .respect-modal-overlay,
+    .modal-overlay,
+    .victory-modal-overlay {
+        padding: 0.9rem;
+    }
+
+    .skip-modal-card,
+    .clear-modal-card,
+    .respect-modal-card,
+    .modal-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .skip-modal-quote,
+    .modal-quote {
+        font-size: 1.2rem;
+        letter-spacing: 0.08em;
+    }
+}
+
+/* ===== 超小寬度螢幕（<= 380px） ===== */
+@media (max-width: 380px) {
+    .nav-actions .btn {
+        padding: 0.36rem 0.56rem;
+        font-size: 0.74rem;
+    }
+
+    .puzzle-frame {
+        padding: 1.25rem 0.8rem;
+    }
+}

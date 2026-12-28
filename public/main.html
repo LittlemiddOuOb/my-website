@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>藝美詭計 — 第一關</title>
     <style>
         /* 淺色白晝畫廊變數 */
@@ -220,8 +220,8 @@
             grid-template-columns: repeat(4, 1fr);
             grid-template-rows: repeat(4, 1fr);
             gap: 6px;
-            width: 280px;
-            height: 280px;
+            width: min(280px, 74vw);
+            aspect-ratio: 1 / 1;
             padding: 10px;
             background: rgba(0, 0, 0, 0.25);
             border: 1px solid var(--frame-border);
@@ -388,6 +388,7 @@
             box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35);
         }
     </style>
+    <link rel="stylesheet" href="/responsive.css">
     <script>
         const savedTheme = localStorage.getItem('siteTheme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -476,6 +477,13 @@
             window.location.href = '/index.html';
         } else {
             document.getElementById('user-name').textContent = user;
+            // 僅在第一次打開第一關（尚未記錄本輪起始時間）時寫入計時起點；
+            // 之後失敗退回第一關、重整或返回長廊再進來都不會重置計時，直到第八關通關為止
+            const runStartKey = `gameRunStartAt_${user}`;
+            const existingStart = Number(localStorage.getItem(runStartKey));
+            if (!Number.isFinite(existingStart) || existingStart <= 0 || existingStart > Date.now()) {
+                localStorage.setItem(runStartKey, String(Date.now()));
+            }
         }
 
         function logout() {
