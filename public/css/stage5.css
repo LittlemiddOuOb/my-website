@@ -196,8 +196,64 @@ main {
     font-size: 0.94rem;
     color: var(--text-sub);
     letter-spacing: 0.1em;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.95rem;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* 第五關專屬：六角星晶展品徽章 */
+.stage5-art-crest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-bottom: 1.05rem;
+    padding: 0.5rem 1.2rem;
+    border-top: 1px solid var(--frame-inner-border);
+    border-bottom: 1px solid var(--frame-inner-border);
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.07), transparent);
+}
+.hex-art-wrap {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.36));
+}
+.hex-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: polygon(50% 3%, 95% 27%, 95% 73%, 50% 97%, 5% 73%, 5% 27%);
+    pointer-events: none;
+    user-select: none;
+}
+.hex-art-border {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--accent);
+    pointer-events: none;
+}
+.hex-crest-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.2rem;
+}
+.hex-crest-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.hex-crest-name {
+    font-size: 0.98rem;
+    letter-spacing: 0.14em;
+    color: var(--text-main);
+    font-weight: 500;
 }
 
 .status-row {
@@ -219,7 +275,7 @@ main {
     font-variant-numeric: tabular-nums;
 }
 
-/* 數字展台 */
+/* 數字展台（星序之庭背景畫作 + 六角晶石節點） */
 .number-board {
     position: relative;
     width: 100%;
@@ -230,10 +286,23 @@ main {
         linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
     background-size: 40px 40px;
-    border: 1px solid var(--frame-border);
-    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.18), 0 12px 30px rgba(0, 0, 0, 0.2);
+    border: 1.5px solid var(--frame-border);
+    border-radius: 26px;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.22), 0 12px 30px rgba(0, 0, 0, 0.24);
     overflow: hidden;
     transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.number-board::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/images/stage5-art.jpg") center / cover no-repeat;
+    opacity: 0.24;
+    pointer-events: none;
+    z-index: 0;
+}
+[data-theme="dark"] .number-board::before {
+    opacity: 0.36;
 }
 .number-board.cleared-glow {
     border-color: var(--accent);
@@ -242,13 +311,16 @@ main {
 
 .num-node {
     position: absolute;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
+    z-index: 2;
+    isolation: isolate;
+    width: 52px;
+    height: 56px;
+    border-radius: 0;
+    border: none;
     transform: translate(-50%, -50%);
-    background: var(--num-bg);
+    background: var(--num-border);
     color: var(--num-text);
-    border: 1.5px solid var(--num-border);
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
     font-size: 1.12rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -256,31 +328,42 @@ main {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
-    transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.34));
+    transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease, filter 0.2s ease, opacity 0.25s ease;
     user-select: none;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+.num-node::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: var(--num-bg);
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    z-index: -1;
+    transition: background 0.2s ease;
+}
 .num-node:hover:not(.done) {
-    border-color: var(--accent);
+    background: var(--accent);
     color: var(--accent);
-    transform: translate(-50%, -50%) scale(1.1);
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+    transform: translate(-50%, -50%) scale(1.12);
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.55));
 }
 .num-node:active:not(.done) {
     transform: translate(-50%, -50%) scale(0.96);
 }
 .num-node.done {
-    background: var(--num-done-bg);
+    background: var(--frame-inner-border);
     color: var(--num-done-text);
-    border-color: var(--frame-inner-border);
-    box-shadow: none;
+    filter: none;
     cursor: default;
-    transform: translate(-50%, -50%) scale(0.88);
-    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.86);
+    opacity: 0.62;
+}
+.num-node.done::before {
+    background: var(--num-done-bg);
 }
 .num-node.wrong-shake {
-    border-color: #e11d48;
+    background: #e11d48;
     color: #e11d48;
     animation: nodeShake 0.28s ease;
 }
@@ -548,8 +631,8 @@ main {
         height: clamp(360px, 56dvh, 450px);
     }
     .num-node {
-        width: clamp(38px, 11vw, 46px);
-        height: clamp(38px, 11vw, 46px);
+        width: clamp(40px, 11.5vw, 48px);
+        height: clamp(44px, 12.5vw, 52px);
         font-size: 1rem;
     }
 }

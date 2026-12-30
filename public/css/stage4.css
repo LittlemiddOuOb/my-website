@@ -192,8 +192,64 @@ main {
     font-size: 0.92rem;
     color: var(--text-sub);
     letter-spacing: 0.08em;
-    margin-bottom: 1.3rem;
+    margin-bottom: 1rem;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* 第四關專屬：菱形鑽石展品徽章 */
+.stage4-art-crest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.15rem;
+    margin-bottom: 1.1rem;
+    padding: 0.55rem 1.25rem;
+    border-top: 1px solid var(--frame-inner-border);
+    border-bottom: 1px solid var(--frame-inner-border);
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.07), transparent);
+}
+.diamond-art-wrap {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.38));
+}
+.diamond-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: polygon(50% 3%, 97% 50%, 50% 97%, 3% 50%);
+    user-select: none;
+    pointer-events: none;
+}
+.diamond-outline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--accent);
+    pointer-events: none;
+}
+.crest-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.22rem;
+}
+.crest-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.crest-name {
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    color: var(--text-main);
+    font-weight: 500;
 }
 
 /* 進度與狀態列 */
@@ -300,14 +356,15 @@ main {
     color: #e11d48;
 }
 
-/* 測驗主展台 */
+/* 測驗主展台（斜切對角稜面造型 + 微透展畫背景） */
 .quiz-stage-box {
     position: relative;
     width: 100%;
     max-width: 620px;
     min-height: 320px;
     background: var(--quiz-card-bg);
-    border: 1px solid var(--frame-border);
+    border: 1.5px solid var(--frame-border);
+    border-radius: 28px 4px 28px 4px;
     padding: 1.7rem 1.4rem;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
     display: flex;
@@ -316,6 +373,19 @@ main {
     justify-content: center;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
     overflow: hidden;
+}
+.quiz-stage-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/images/stage4-art.jpg") center / cover no-repeat;
+    opacity: 0.09;
+    pointer-events: none;
+    z-index: 0;
+}
+.quiz-stage-box > * {
+    position: relative;
+    z-index: 1;
 }
 .quiz-stage-box.contrary-active {
     border-color: rgba(225, 29, 72, 0.75);
@@ -428,7 +498,7 @@ main {
 .quiz-opt-btn {
     width: 100%;
     padding: 0.92rem 1rem;
-    border-radius: 2px;
+    border-radius: 18px 3px 18px 3px;
     border: 1px solid var(--opt-border);
     background: var(--opt-bg);
     color: var(--text-main);

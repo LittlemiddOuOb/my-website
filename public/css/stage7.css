@@ -191,15 +191,15 @@ main {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* 獎勵展品展台 */
+/* 獎勵展品展台（皇家盾徽底弧造型） */
 .exhibit-card {
     position: relative;
     width: 100%;
     max-width: 600px;
     background: var(--exhibit-bg);
-    border: 1px solid var(--frame-border);
-    padding: 2.2rem 1.85rem 2rem;
-    border-radius: 2px;
+    border: 1.5px solid var(--frame-border);
+    padding: 2.2rem 1.85rem 2.1rem;
+    border-radius: 16px 16px 46px 46px;
     box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.14), 0 12px 28px rgba(0, 0, 0, 0.16);
     display: flex;
     flex-direction: column;
@@ -210,8 +210,9 @@ main {
 .exhibit-card::before {
     content: "";
     position: absolute;
-    inset: 8px;
+    inset: 9px;
     border: 1px solid var(--frame-inner-border);
+    border-radius: 10px 10px 38px 38px;
     pointer-events: none;
 }
 .exhibit-card.cleared-glow {
@@ -233,8 +234,8 @@ main {
 }
 
 .pedestal-visual {
-    width: clamp(120px, 34vw, 170px);
-    height: clamp(114px, 32vw, 160px);
+    width: clamp(160px, 44vw, 204px);
+    height: clamp(186px, 51vw, 238px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -242,10 +243,10 @@ main {
 }
 .pedestal-glow {
     position: absolute;
-    width: 72%;
-    height: 75%;
+    width: 82%;
+    height: 82%;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.34) 0%, transparent 70%);
     animation: softPulse 3s ease-in-out infinite;
     pointer-events: none;
 }
@@ -253,12 +254,29 @@ main {
     0%, 100% { transform: scale(0.95); opacity: 0.7; }
     50% { transform: scale(1.12); opacity: 1; }
 }
-.pedestal-svg {
+.shield-art-frame {
     position: relative;
     z-index: 1;
-    width: 88%;
-    height: 88%;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.42));
+}
+.shield-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: polygon(50% 3%, 95% 15%, 95% 56%, 86% 74%, 70% 89%, 50% 97%, 30% 89%, 14% 74%, 5% 56%, 5% 15%);
+    pointer-events: none;
+    user-select: none;
+}
+.shield-art-border {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--accent);
+    pointer-events: none;
 }
 
 .curator-prompt {
@@ -299,6 +317,7 @@ main {
     background: var(--accent);
     color: #090a0f;
     border: 1px solid var(--accent);
+    border-radius: 4px 18px 4px 18px;
 }
 .choice-accept:hover:not(:disabled) {
     transform: translateY(-2px);
@@ -308,6 +327,7 @@ main {
     background: var(--choice-bg);
     color: var(--text-main);
     border: 1px solid var(--frame-border);
+    border-radius: 18px 4px 18px 4px;
 }
 .choice-reject:hover:not(:disabled) {
     border-color: var(--accent);

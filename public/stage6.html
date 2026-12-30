@@ -43,6 +43,10 @@
 
             <div class="exhibit-card" id="exhibit-card">
                 <div class="exhibit-tag" id="exhibit-tag">EXHIBIT 01</div>
+                <div class="exhibit-oval-frame" id="exhibit-oval-frame">
+                    <img src="/images/stage6-art.jpg" alt="展品畫作《荒誕沙龍》" class="exhibit-oval-img" draggable="false">
+                    <div class="exhibit-oval-ring" aria-hidden="true"></div>
+                </div>
                 <div class="joke-setup" id="joke-setup"></div>
 
                 <div class="answer-panel" id="answer-panel">
@@ -174,6 +178,7 @@
         const progressDotsEl = document.getElementById('progress-dots');
         const exhibitCardEl = document.getElementById('exhibit-card');
         const exhibitTagEl = document.getElementById('exhibit-tag');
+        const exhibitOvalFrameEl = document.getElementById('exhibit-oval-frame');
         const jokeSetupEl = document.getElementById('joke-setup');
         const answerPanelEl = document.getElementById('answer-panel');
         const answerStatusEl = document.getElementById('answer-status');
@@ -253,6 +258,7 @@
             exhibitCardEl.className = 'exhibit-card';
             exhibitTagEl.style.display = 'inline-block';
             exhibitTagEl.textContent = `EXHIBIT 0${index + 1} · ${item.title}`;
+            exhibitOvalFrameEl.style.display = 'block';
             jokeSetupEl.style.display = 'block';
             jokeSetupEl.textContent = item.setup;
 
@@ -327,6 +333,7 @@
 
             nextBtnWrapEl.style.display = 'none';
             exhibitTagEl.style.display = 'none';
+            exhibitOvalFrameEl.style.display = 'none';
             jokeSetupEl.style.display = 'none';
             answerPanelEl.style.display = 'none';
 

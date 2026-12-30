@@ -51,6 +51,8 @@
             <div class="countdown-display" id="stage3-timer">8.0</div>
 
             <div class="exhibit-stage-box" id="exhibit-stage-box">
+                <img src="/images/stage3-art.jpg" alt="金繼星盤典藏展品" class="exhibit-artwork" id="exhibit-artwork" draggable="false">
+                <div class="exhibit-veil" id="exhibit-veil" aria-hidden="true"></div>
                 <svg class="exhibit-svg" viewBox="0 0 260 260">
                     <!-- 目標對齊虛線底圖 -->
                     <circle cx="130" cy="130" r="72" fill="none" stroke="rgba(212,175,55,0.16)" stroke-width="1" stroke-dasharray="4 4"/>
@@ -138,6 +140,8 @@
         const clearBanner = document.getElementById('stage3-clear-banner');
         const toStage4Btn = document.getElementById('to-stage-4-btn');
         const exhibitBox = document.getElementById('exhibit-stage-box');
+        const exhibitArtwork = document.getElementById('exhibit-artwork');
+        const exhibitVeil = document.getElementById('exhibit-veil');
         const geoPieces = document.querySelectorAll('.geo-piece');
         const fakeLogoutToast = document.getElementById('fake-logout-toast');
         const fakeLogoutSec = document.getElementById('fake-logout-sec');
@@ -159,6 +163,17 @@
         function updateGeometryProgress(progress) {
             const eased = 1 - Math.pow(1 - progress, 2.2);
             const remain = 1 - eased;
+
+            if (exhibitArtwork) {
+                const blurPx = (remain * 5.5).toFixed(2);
+                const scale = (1 + remain * 0.1).toFixed(3);
+                exhibitArtwork.style.opacity = `${(0.32 + 0.68 * eased).toFixed(3)}`;
+                exhibitArtwork.style.filter = `blur(${blurPx}px) saturate(${(0.55 + 0.55 * eased).toFixed(2)})`;
+                exhibitArtwork.style.transform = `scale(${scale})`;
+            }
+            if (exhibitVeil) {
+                exhibitVeil.style.opacity = `${(0.58 - 0.42 * eased).toFixed(3)}`;
+            }
 
             geoPieces.forEach((piece) => {
                 const dx = parseFloat(piece.dataset.dx) * remain;

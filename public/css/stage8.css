@@ -327,7 +327,7 @@ main {
     color: #f43f5e;
 }
 
-/* 彈幕競技場容器 */
+/* 彈幕競技場容器（稜鏡圓角外框） */
 .arena-wrapper {
     position: relative;
     width: 100%;
@@ -335,6 +335,7 @@ main {
     aspect-ratio: 760 / 450;
     background: var(--arena-bg);
     border: 1.5px solid var(--frame-border);
+    border-radius: 14px;
     box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.65), 0 14px 36px rgba(0, 0, 0, 0.35);
     overflow: hidden;
     user-select: none;
@@ -389,6 +390,33 @@ main {
 }
 .arena-overlay.hidden {
     opacity: 0;
+    pointer-events: none;
+}
+
+/* 第八關專屬：八芒星稜鏡展畫徽章 */
+.star-art-medallion {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    margin-bottom: 0.45rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.42));
+}
+.star-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: polygon(50% 2%, 63% 20%, 84% 16%, 80% 37%, 98% 50%, 80% 63%, 84% 84%, 63% 80%, 50% 98%, 37% 80%, 16% 84%, 20% 63%, 2% 50%, 20% 37%, 16% 16%, 37% 20%);
+    pointer-events: none;
+    user-select: none;
+}
+.star-art-border {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: #f5d97e;
     pointer-events: none;
 }
 .overlay-badge {
@@ -771,6 +799,11 @@ main {
     }
     .arena-overlay {
         padding: 0.95rem 0.85rem;
+    }
+    .star-art-medallion {
+        width: 58px;
+        height: 58px;
+        margin-bottom: 0.3rem;
     }
     .overlay-badge {
         font-size: 0.68rem;

@@ -244,29 +244,59 @@ main {
     box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
 }
 
-/* 藝術展品畫框 */
+/* 藝術展品畫框（巴洛克拱弧造型 + 橢圓肖像展框） */
 .exhibit-card {
     position: relative;
     width: 100%;
     max-width: 640px;
-    min-height: 310px;
+    min-height: 340px;
     background: var(--exhibit-bg);
-    border: 1px solid var(--frame-border);
+    border: 1.5px solid var(--frame-border);
     padding: 2.1rem 1.85rem 1.85rem;
-    border-radius: 2px;
+    border-radius: 44px 44px 16px 16px;
     box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.14), 0 12px 28px rgba(0, 0, 0, 0.16);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    gap: 1.3rem;
+    gap: 1.15rem;
     transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 .exhibit-card::before {
     content: "";
     position: absolute;
-    inset: 8px;
+    inset: 9px;
     border: 1px solid var(--frame-inner-border);
+    border-radius: 36px 36px 10px 10px;
+    pointer-events: none;
+}
+
+.exhibit-oval-frame {
+    position: relative;
+    width: min(260px, 68vw);
+    aspect-ratio: 16 / 10;
+    border-radius: 50%;
+    padding: 7px;
+    border: 2px solid var(--accent);
+    background: rgba(9, 10, 15, 0.38);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), 0 0 22px rgba(212, 175, 55, 0.18);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.exhibit-oval-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+    pointer-events: none;
+    user-select: none;
+}
+.exhibit-oval-ring {
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    border: 1px dashed rgba(212, 175, 55, 0.52);
     pointer-events: none;
 }
 .exhibit-card.revealed {
@@ -368,11 +398,11 @@ main {
     justify-content: center;
 }
 .next-exhibit-btn {
-    padding: 0.82rem 2.4rem;
+    padding: 0.82rem 2.5rem;
     background: var(--accent);
     color: #090a0f;
     border: none;
-    border-radius: 2px;
+    border-radius: 999px;
     font-size: 0.98rem;
     font-weight: 700;
     letter-spacing: 0.2em;

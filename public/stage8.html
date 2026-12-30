@@ -55,7 +55,13 @@
 
                 <!-- 開場準備覆蓋層（按鈕位於正中央，確保開局滑鼠在畫框正中） -->
                 <div class="arena-overlay" id="start-overlay">
-                    <div class="overlay-badge">FINAL TRIAL · 由緩至狂</div>
+                    <div class="star-art-medallion" aria-hidden="true">
+                        <img src="/images/stage8-art.jpg" alt="展品《碎鏡終章》" class="star-art-img" draggable="false">
+                        <svg class="star-art-border" viewBox="0 0 100 100" fill="none">
+                            <polygon points="50,2 63,20 84,16 80,37 98,50 80,63 84,84 63,80 50,98 37,80 16,84 20,63 2,50 20,37 16,16 37,20" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="overlay-badge">FINAL TRIAL · 八芒星稜鏡風暴</div>
                     <div class="overlay-title">四面八方・漸進碎鏡風暴</div>
                     <ul class="overlay-rules">
                         <li>• 電腦移動滑鼠、手機手指在畫框內拖曳，操控中央的<strong>金色光核</strong>躲開鏡子碎片。</li>
@@ -291,6 +297,14 @@
 
         let dpr = Math.min(window.devicePixelRatio || 1, 2);
         let gameState = 'idle'; // 'idle' | 'playing' | 'failed' | 'cleared'
+
+        // 第八關專屬背景展畫（柔光融入競技場背景，不影響彈幕辨識度）
+        const arenaArtImg = new Image();
+        let arenaArtLoaded = false;
+        arenaArtImg.onload = () => {
+            arenaArtLoaded = true;
+        };
+        arenaArtImg.src = '/images/stage8-art.jpg';
         let rafId = null;
         let redirectTimerId = null;
 
@@ -402,7 +416,7 @@
         }
         initBgOrbits();
 
-        /* 產生不規則多邊形鏡子碎片頂點 */
+        /* 產生不規則多邊形與星芒稜鏡碎片頂點 */
         function createMirrorVertices(radius, elongated) {
             if (elongated) {
                 // 銳利長刀狀鏡刃
@@ -412,6 +426,16 @@
                     { x: -radius * 1.25, y: 0 },
                     { x: -radius * 0.15, y: -radius * 0.52 }
                 ];
+            }
+            if (Math.random() < 0.36) {
+                // 四芒星稜鏡碎片（保持與一般碎片相同碰撞半徑）
+                const pts = [];
+                for (let i = 0; i < 8; i++) {
+                    const a = (Math.PI / 4) * i;
+                    const r = i % 2 === 0 ? radius * 1.18 : radius * 0.44;
+                    pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+                }
+                return pts;
             }
             const sides = Math.random() < 0.55 ? 3 : 4;
             const pts = [];
@@ -1384,6 +1408,36 @@
             bgGrad.addColorStop(1, '#07090f');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+            // 疊加第八關專屬《碎鏡終章》畫作背景（低透明度與柔光暗角確保鏡片清晰銳利）
+            if (arenaArtLoaded && arenaArtImg.naturalWidth > 0) {
+                ctx.save();
+                const imgRatio = arenaArtImg.naturalWidth / arenaArtImg.naturalHeight;
+                const canvasRatio = LOGICAL_W / LOGICAL_H;
+                let drawW = LOGICAL_W;
+                let drawH = LOGICAL_H;
+                let drawX = 0;
+                let drawY = 0;
+                if (imgRatio > canvasRatio) {
+                    drawW = LOGICAL_H * imgRatio;
+                    drawX = (LOGICAL_W - drawW) * 0.5;
+                } else {
+                    drawH = LOGICAL_W / imgRatio;
+                    drawY = (LOGICAL_H - drawH) * 0.5;
+                }
+                ctx.globalAlpha = isFrenzy ? 0.25 : 0.22;
+                ctx.drawImage(arenaArtImg, drawX, drawY, drawW, drawH);
+                const veil = ctx.createRadialGradient(
+                    LOGICAL_W / 2, LOGICAL_H / 2, LOGICAL_W * 0.14,
+                    LOGICAL_W / 2, LOGICAL_H / 2, LOGICAL_W * 0.65
+                );
+                veil.addColorStop(0, isFrenzy ? 'rgba(28, 10, 18, 0.36)' : 'rgba(9, 12, 20, 0.42)');
+                veil.addColorStop(1, 'rgba(6, 8, 14, 0.72)');
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = veil;
+                ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+                ctx.restore();
+            }
 
             // 美術館幾何底線網格
             ctx.strokeStyle = isFrenzy ? 'rgba(244, 63, 94, 0.08)' : 'rgba(212, 175, 55, 0.07)';

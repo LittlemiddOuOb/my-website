@@ -208,23 +208,76 @@ main {
     transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
+/* 第一關專屬：切角八角形展畫 + 八角黑曜石磚陣列 */
+.stage1-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.25rem, 4vw, 2.4rem);
+    width: 100%;
+}
+.stage1-art-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+}
+.octagon-art-frame {
+    position: relative;
+    width: min(230px, 64vw);
+    aspect-ratio: 1 / 1;
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.38));
+}
+.octagon-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: polygon(18% 2%, 82% 2%, 98% 18%, 98% 82%, 82% 98%, 18% 98%, 2% 82%, 2% 18%);
+    user-select: none;
+    pointer-events: none;
+}
+.octagon-art-border {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--accent);
+    pointer-events: none;
+}
+.stage1-art-caption {
+    font-size: 0.86rem;
+    color: var(--text-sub);
+    letter-spacing: 0.14em;
+    user-select: none;
+}
+
 .black-grid-4x4 {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(4, 1fr);
-    gap: 6px;
+    gap: 8px;
     width: min(280px, 74vw);
     aspect-ratio: 1 / 1;
-    padding: 10px;
-    background: rgba(0, 0, 0, 0.25);
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.28);
     border: 1px solid var(--frame-border);
+    clip-path: polygon(8% 0%, 92% 0%, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0% 92%, 0% 8%);
+    box-shadow: inset 0 0 28px rgba(212, 175, 55, 0.12);
 }
 .black-tile {
-    background-color: #000000;
-    border: 1px solid var(--tile-border);
+    background: linear-gradient(145deg, #16181e 0%, #050507 48%, #000000 100%);
     width: 100%;
     height: 100%;
-    transition: transform 0.12s ease;
+    clip-path: polygon(22% 0%, 78% 0%, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0% 78%, 0% 22%);
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.22);
+    transition: transform 0.14s ease, filter 0.18s ease;
+    cursor: pointer;
+}
+.black-tile:hover {
+    filter: brightness(1.35);
+    transform: scale(1.04);
 }
 @keyframes tileShake {
     0%, 100% { transform: translateX(0); }

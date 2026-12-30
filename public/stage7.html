@@ -39,28 +39,13 @@
 
                 <div class="pedestal-visual" id="pedestal-visual" aria-hidden="true">
                     <div class="pedestal-glow"></div>
-                    <svg class="pedestal-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- 玻璃保護罩 -->
-                        <path d="M40 106 V62 C40 38 58 22 80 22 C102 22 120 38 120 62 V106" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
-                        <path d="M52 54 C52 40 62 32 72 30" stroke="#d4af37" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
-                        <!-- 展品：金色幾何雕塑 -->
-                        <polygon points="80,36 102,68 80,98 58,68" fill="url(#goldGrad)" stroke="#f6e29c" stroke-width="1.5"/>
-                        <polygon points="80,36 102,68 80,68" fill="rgba(255,255,255,0.25)"/>
-                        <polygon points="80,98 58,68 80,68" fill="rgba(0,0,0,0.18)"/>
-                        <circle cx="80" cy="68" r="7" fill="#fff7d6"/>
-                        <!-- 展示基座 -->
-                        <rect x="34" y="106" width="92" height="10" rx="1.5" fill="#9a7b4f" stroke="#d4af37" stroke-width="1.2"/>
-                        <rect x="44" y="116" width="72" height="24" fill="rgba(154,123,79,0.22)" stroke="#d4af37" stroke-opacity="0.65" stroke-width="1.2"/>
-                        <rect x="64" y="124" width="32" height="8" rx="1" fill="#d4af37" fill-opacity="0.8"/>
-                        <rect x="28" y="140" width="104" height="6" rx="1.5" fill="#7d623c"/>
-                        <defs>
-                            <linearGradient id="goldGrad" x1="58" y1="36" x2="102" y2="98" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#f3d678"/>
-                                <stop offset="0.5" stop-color="#d4af37"/>
-                                <stop offset="1" stop-color="#8b6926"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
+                    <div class="shield-art-frame">
+                        <img src="/images/stage7-art.svg" alt="禁忌贈禮展品" class="shield-art-img" draggable="false">
+                        <svg class="shield-art-border" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 4 L114 20 L114 76 C114 106 88 126 60 136 C32 126 6 106 6 76 L6 20 Z" stroke="currentColor" stroke-width="2.4"/>
+                            <path d="M60 11 L107 25 L107 75 C107 101 84 119 60 128 C36 119 13 101 13 75 L13 25 Z" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.1"/>
+                        </svg>
+                    </div>
                 </div>
 
                 <div class="curator-prompt" id="curator-prompt">你一路走來這麼努力,讓我送你一個展品吧</div>
