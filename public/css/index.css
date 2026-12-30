@@ -1,0 +1,383 @@
+/* 淺色白晝畫廊變數 */
+:root {
+    --bg-page: #f4f3ef;
+    --bg-radial: radial-gradient(circle at 50% 42%, #ffffff 0%, #eae7df 65%, #dcd7cc 100%);
+    --text-main: #1c1b18;
+    --text-sub: #6e6a61;
+    --accent: #9a7b4f;
+    --accent-hover: #7d623c;
+    --frame-bg: rgba(255, 255, 255, 0.88);
+    --frame-border: #c8beae;
+    --frame-inner-border: rgba(154, 123, 79, 0.35);
+    --frame-shadow: 0 24px 60px rgba(28, 27, 24, 0.14), 0 4px 16px rgba(28, 27, 24, 0.06);
+    --input-bg: rgba(250, 249, 246, 0.9);
+    --input-border: #d5cec2;
+    --input-text: #1c1b18;
+    --btn-primary-bg: #1c1b18;
+    --btn-primary-text: #f4f3ef;
+    --btn-primary-hover: #38352f;
+    --btn-sec-bg: transparent;
+    --btn-sec-text: #4a4740;
+    --btn-sec-border: #bfb7a8;
+    --btn-sec-hover: rgba(154, 123, 79, 0.1);
+    --divider: rgba(154, 123, 79, 0.25);
+}
+
+/* 深色夜間美術館變數 */
+[data-theme="dark"] {
+    --bg-page: #090a0f;
+    --bg-radial: radial-gradient(circle at 50% 42%, #181c26 0%, #0d0f17 65%, #06070b 100%);
+    --text-main: #f3efe6;
+    --text-sub: #9c9689;
+    --accent: #d4af37;
+    --accent-hover: #ebd073;
+    --frame-bg: rgba(15, 18, 26, 0.88);
+    --frame-border: rgba(212, 175, 55, 0.42);
+    --frame-inner-border: rgba(212, 175, 55, 0.22);
+    --frame-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 40px rgba(212, 175, 55, 0.08);
+    --input-bg: rgba(24, 28, 40, 0.9);
+    --input-border: rgba(212, 175, 55, 0.28);
+    --input-text: #f3efe6;
+    --btn-primary-bg: #d4af37;
+    --btn-primary-text: #090a0f;
+    --btn-primary-hover: #e5c352;
+    --btn-sec-bg: rgba(255, 255, 255, 0.03);
+    --btn-sec-text: #d8d2c5;
+    --btn-sec-border: rgba(212, 175, 55, 0.32);
+    --btn-sec-hover: rgba(212, 175, 55, 0.12);
+    --divider: rgba(212, 175, 55, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-page);
+    background-image: var(--bg-radial);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    transition: background 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+    position: relative;
+}
+
+#mirror-ring-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.gallery-spotlight {
+    position: fixed;
+    top: -15vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 60vh;
+    background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 1.4rem;
+    right: 1.6rem;
+    background: var(--frame-bg);
+    color: var(--text-main);
+    border: 1px solid var(--frame-border);
+    padding: 0.5rem 1.05rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    width: auto;
+    transition: all 0.25s;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2.2rem;
+    position: relative;
+    z-index: 10;
+}
+.gallery-kicker {
+    font-size: 0.78rem;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+header h1 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: clamp(1.7rem, 5.5vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+}
+header p {
+    margin: 0.65rem 0 0;
+    color: var(--text-sub);
+    font-size: clamp(0.84rem, 2.6vw, 0.92rem);
+    letter-spacing: 0.1em;
+}
+
+.gallery-frame {
+    position: relative;
+    z-index: 10;
+    background: var(--frame-bg);
+    padding: 2.4rem 2.2rem;
+    border: 1px solid var(--frame-border);
+    box-shadow: var(--frame-shadow);
+    backdrop-filter: blur(12px);
+    width: 100%;
+    max-width: 400px;
+    transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.gallery-frame::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--frame-inner-border);
+    pointer-events: none;
+}
+
+.gallery-frame h2 {
+    margin-top: 0;
+    margin-bottom: 1.6rem;
+    color: var(--text-main);
+    font-size: 1.35rem;
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: 0.2em;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+    position: relative;
+}
+label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--text-sub);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+input {
+    width: 100%;
+    padding: 0.78rem 0.9rem;
+    background: var(--input-bg);
+    color: var(--input-text);
+    border: 1px solid var(--input-border);
+    border-radius: 2px;
+    font-size: 0.98rem;
+    outline: none;
+    transition: border-color 0.25s, background 0.3s;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+input:focus {
+    border-color: var(--accent);
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.password-wrapper input {
+    padding-right: 2.8rem;
+}
+.toggle-pwd-btn {
+    position: absolute;
+    right: 0.65rem;
+    background: transparent;
+    border: none;
+    color: var(--text-sub);
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+}
+.toggle-pwd-btn:hover {
+    color: var(--accent);
+    background: rgba(212, 175, 55, 0.12);
+}
+
+.login-btn-slot {
+    height: 46px;
+    position: relative;
+    margin-top: 0.5rem;
+}
+
+button.submit-btn, button.sec-btn, button.guest-btn {
+    width: 100%;
+    padding: 0.78rem;
+    border: none;
+    border-radius: 2px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+}
+.btn-primary:hover {
+    background: var(--btn-primary-hover);
+}
+
+/* 瞬移逃跑狀態的登入按鈕（掛載於 body 層級，100% 精準限制於可視視窗內） */
+.btn-escaping {
+    position: fixed !important;
+    margin: 0 !important;
+    z-index: 9999;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    transition: top 0.12s ease-out, left 0.12s ease-out !important;
+}
+
+.divider {
+    margin: 1.5rem 0;
+    border-top: 1px solid var(--divider);
+}
+.btn-secondary {
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    border: 1px solid var(--btn-sec-border) !important;
+}
+.btn-secondary:hover {
+    background: var(--btn-sec-hover);
+    border-color: var(--accent) !important;
+}
+
+.guest-btn {
+    margin-top: 0.75rem;
+    background: transparent;
+    color: var(--text-sub);
+    border: 1px dashed var(--btn-sec-border) !important;
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+}
+.guest-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent) !important;
+    background: var(--btn-sec-hover);
+}
+
+.message {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.88rem;
+    min-height: 1.2rem;
+    letter-spacing: 0.06em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.error { color: #e11d48; }
+.success { color: #16a34a; }
+.hidden { display: none; }
+
+.center-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    background: var(--frame-bg);
+    color: var(--text-main);
+    border: 1px solid var(--accent);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 25px rgba(212, 175, 55, 0.25);
+    backdrop-filter: blur(14px);
+    padding: 1.4rem 2.4rem;
+    max-width: calc(100vw - 2rem);
+    width: max-content;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-align: center;
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.center-toast::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid var(--frame-inner-border);
+    pointer-events: none;
+}
+.center-toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.exhibition-plaque {
+    margin-top: 1.6rem;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-sub);
+    letter-spacing: 0.22em;
+    opacity: 0.8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (max-width: 640px) {
+    body {
+        padding: 4.3rem 0.9rem 1.8rem;
+    }
+    .theme-toggle {
+        top: max(0.75rem, env(safe-area-inset-top));
+        right: 0.85rem;
+        padding: 0.42rem 0.82rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.05em;
+    }
+    header.entry-header {
+        margin-bottom: 1.4rem;
+    }
+    .gallery-kicker {
+        font-size: 0.7rem;
+        letter-spacing: 0.24em;
+    }
+    .gallery-frame {
+        padding: 1.8rem 1.3rem;
+    }
+    .gallery-frame::before {
+        inset: 6px;
+    }
+    .gallery-frame h2 {
+        font-size: 1.2rem;
+        margin-bottom: 1.25rem;
+    }
+    .center-toast {
+        padding: 1rem 1.4rem;
+        font-size: 0.98rem;
+        letter-spacing: 0.08em;
+    }
+}

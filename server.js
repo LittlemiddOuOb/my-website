@@ -130,6 +130,10 @@ app.post('/api/login', async (req, res) => {
 
 // 【API 3】記錄玩家通關成績（更新通關次數與最快通關時間）
 app.post('/api/clearances', async (req, res) => {
+    if (req.body && req.body.devMode === true) {
+        return res.status(403).json({ success: false, skipped: true, message: '開發者模式通關不寫入正式排行榜' });
+    }
+
     const rawUsername = typeof req.body.username === 'string' ? req.body.username.trim() : '';
     const clearTimeMs = Math.round(Number(req.body.clearTimeMs));
     const grazeCount = Math.max(0, Math.round(Number(req.body.grazeCount) || 0));
